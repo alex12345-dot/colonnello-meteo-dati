@@ -1,7 +1,7 @@
-"""Lettore GRIB2 minimo per griglie regolari latitudine/longitudine.
+"""Lettore GRIB2 minimo per griglie lat/lon regolari e non strutturate.
 
-Sono supportati il template di griglia 3.0, il simple packing 5.0 e il
-packing CCSDS/AEC 5.42 usato dagli open data ECMWF. Non usa ecCodes.
+Supporta le griglie 3.0 e 3.101, il simple packing 5.0 e il packing
+CCSDS/AEC 5.42 usato dagli open data ECMWF e DWD.
 """
 
 from __future__ import annotations
@@ -9,6 +9,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 import struct
 from typing import Iterator
+from uuid import UUID
 
 import imagecodecs
 import numpy as np
@@ -89,9 +90,18 @@ class Grid:
 
 
 @dataclass(frozen=True)
+class UnstructuredGrid:
+    point_count: int
+    earth_shape: int
+    grid_number: int
+    grid_in_reference: int
+    uuid: UUID
+
+
+@dataclass(frozen=True)
 class Field:
     values: np.ndarray
-    grid: Grid
+    grid: Grid | UnstructuredGrid
     discipline: int
     category: int
     number: int
@@ -105,6 +115,8 @@ class Field:
     period_hours: float | None = None
 
     def at(self, lat: float, lon: float) -> float:
+        if not isinstance(self.grid, Grid):
+            raise GribError("coordinate esterne richieste per localizzare un punto della griglia 3.101")
         return float(self.values[self.grid.cell(lat, lon)])
 
 
@@ -150,13 +162,25 @@ def _angle(raw: memoryview, signed: bool, unit: float) -> float:
     return value * unit
 
 
-def parse_grid(section3: bytes | memoryview) -> Grid:
+def parse_grid(section3: bytes | memoryview) -> Grid | UnstructuredGrid:
     section = memoryview(section3)
-    if len(section) < 72:
+    if len(section) < 14:
         raise GribError("sezione 3 troncata")
     template = struct.unpack_from(">H", section, 12)[0]
+    if template == 101:
+        if len(section) < 35:
+            raise GribError("template 3.101 troncato")
+        return UnstructuredGrid(
+            point_count=struct.unpack_from(">I", section, 6)[0],
+            earth_shape=int(section[14]),
+            grid_number=int.from_bytes(section[15:18], "big"),
+            grid_in_reference=int(section[18]),
+            uuid=UUID(bytes=bytes(section[19:35])),
+        )
     if template != 0:
         raise GribError(f"template di griglia 3.{template} non supportato")
+    if len(section) < 72:
+        raise GribError("sezione 3 troncata")
     ni = struct.unpack_from(">I", section, 30)[0]
     nj = struct.unpack_from(">I", section, 34)[0]
     basic_angle = struct.unpack_from(">I", section, 38)[0]
@@ -266,7 +290,7 @@ def _reshape_scanning(values: np.ndarray, grid: Grid) -> np.ndarray:
 
 
 def decode_message(message: bytes | memoryview) -> Field:
-    """Decodifica un singolo messaggio in un campo numerico ``(Nj, Ni)``."""
+    """Decodifica un campo numerico ``(Nj, Ni)`` o una sequenza di punti nativi."""
     view = memoryview(message)
     if view[:4].tobytes() != b"GRIB":
         raise GribError("firma GRIB mancante")
@@ -319,7 +343,7 @@ def decode_message(message: bytes | memoryview) -> Field:
             period_hours = struct.unpack_from(">I", section4, 49)[0] * hours_per_unit[int(section4[48])]
 
     return Field(
-        values=_reshape_scanning(decoded, grid),
+        values=_reshape_scanning(decoded, grid) if isinstance(grid, Grid) else decoded,
         grid=grid,
         discipline=discipline,
         category=category,

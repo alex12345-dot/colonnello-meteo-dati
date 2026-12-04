@@ -12,7 +12,7 @@ from pipeline.grib2 import iter_messages
 from pipeline.allerte import geometry_fingerprint
 from pipeline.source_dpc import DPCError
 from pipeline.source_ecmwf import BASE_URL, ECMWFSource, IndeterminateRun, RunNotAvailable
-from pipeline.tests.test_source_dwd import synthetic_source
+from pipeline.tests.test_source_dwd import synthetic_source, tiny_index
 from pipeline.tests.test_source_ecmwf import _index_ok
 from pipeline.tests.test_windy_layers import SyntheticSource
 
@@ -346,7 +346,7 @@ def test_invalid_vigilanza_preserves_good_file(tmp_path, vig_bulletin):
     assert (tmp_path / "vigilanza.json").read_bytes() == good
 
 
-def test_build_adds_complete_icon_eu_without_changing_ecmwf(tmp_path):
+def test_build_adds_complete_icon_eu_without_changing_ecmwf(tmp_path, tiny_index):
     baseline = build("ifs", "2026091300", "12", "t2m,precip", tmp_path / "baseline",
                      source=OfflineSource())
     dwd, _ = synthetic_source()
@@ -360,8 +360,12 @@ def test_build_adds_complete_icon_eu_without_changing_ecmwf(tmp_path):
     assert json.loads((tmp_path / "manifest.json").read_text(encoding="utf-8")) == manifest
 
 
-@pytest.mark.parametrize("failure", ["missing", "decode", "encode", "discovery"])
-def test_icon_eu_failure_omits_entire_block_and_preserves_ecmwf_and_dpc(tmp_path, capsys, monkeypatch, failure):
+@pytest.mark.parametrize("failure,expected", [
+    ("missing", "PT036H00M.grib2"), ("decode", "firma GRIB mancante"),
+    ("encode", "disco non disponibile"), ("discovery", "sonda non disponibile"),
+])
+def test_icon_eu_failure_omits_entire_block_and_preserves_ecmwf_and_dpc(
+        tmp_path, capsys, monkeypatch, tiny_index, failure, expected):
     # Una voce precedente non va ripubblicata quando mancano i PNG o la fonte fallisce.
     (tmp_path / "manifest.json").write_text(json.dumps({"precip_eu": {"run": "old"}}))
     dwd, _ = synthetic_source(missing=36 if failure == "missing" else None,
@@ -382,6 +386,7 @@ def test_icon_eu_failure_omits_entire_block_and_preserves_ecmwf_and_dpc(tmp_path
     assert (tmp_path / "t2m/012.png").is_file()
     assert manifest["allerte"]["stato"] == manifest["vigilanza"]["stato"] == "aggiornato"
     assert manifest["warnings"][0]["source"] == "ICON-EU"
+    assert expected in manifest["warnings"][0]["message"]
     assert "::warning::ICON-EU non pubblicato:" in capsys.readouterr().err
     assert json.loads((tmp_path / "manifest.json").read_text(encoding="utf-8")) == manifest
 

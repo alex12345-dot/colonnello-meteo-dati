@@ -6,7 +6,7 @@ Livelli meteo pronti da disegnare (PNG + `manifest.json`) ricavati da **ECMWF Op
 
 La chiave aggiuntiva `manifest.precip_eu` espone la pioggia oraria **ICON-EU DWD**
 a 0,0625 gradi (~7 km), indipendente dai livelli ECMWF. Fonte:
-[DWD Open Data](https://opendata.dwd.de/weather/nwp/icon-eu/grib/), attribuzione
+[DWD Open Data](https://opendata.dwd.de/weather/nwp/v1/m/icon-eu/), attribuzione
 `Deutscher Wetterdienst (DWD), ICON-EU`, licenza `CC-BY-4.0`.
 Il blocco contiene esattamente `model`, `run`, `attribution`, `license`, `grid`,
 `encoding`, `transform`, `units`, `interval_hours`, `steps`.
@@ -14,6 +14,26 @@ Il blocco contiene esattamente `model`, `run`, `attribution`, `license`, `grid`,
 `units` vale `mm/h` e `interval_hours` vale 1. La griglia 1377x657 parte da
 `lat0: 70.5`, `lon0: -23.5`, con `dlat` e `dlon` pari a 0.0625 e
 `scanning_mode: 0`: righe nord-sud e colonne ovest-est.
+
+L'archivio DWD v1 serve `TOT_PREC` e `WW` in GRIB2 non compresso sulla griglia
+icosaedrica nativa ([template 3.101](https://www.nco.ncep.noaa.gov/pmb/docs/grib2/grib2_doc/grib2_temp3-101.shtml)).
+Il campo viene riportato sulla griglia storica per vicino più prossimo sulla
+sfera prima del calcolo della pioggia oraria o del ritaglio dei temporali.
+`pipeline/data/icon_eu_nn_0p0625.npz` contiene gli indici `int32` dei punti
+nativi e i metadati delle due griglie. L'array segue la scansione 64 del GRIB
+storico (righe sud-nord, colonne ovest-est). `north_south` inverte le righe
+prima della pubblicazione. Un numero di griglia, UUID o conteggio dei punti
+inatteso interrompe l'elaborazione ICON-EU interessata.
+
+Per rigenerare l'indice, scaricare `CLAT` e `CLON` della stessa griglia nativa
+al passo `PT000H00M.grib2` e lanciare dalla radice del repository:
+
+```sh
+python -m pipeline.tools.build_icon_eu_index CLAT.grib2 CLON.grib2
+```
+
+SciPy serve solo per la generazione. L'indice incluso usa le coordinate DWD
+della corsa 2026-12-04 06 UTC.
 
 I 72 passi contigui da +1 a +72 h contengono solo `valid_time` (UTC con `Z`),
 `url: "precip_eu/NNN.png"`, `min`, `max`, `quantization_step`.

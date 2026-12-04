@@ -1,47 +1,50 @@
-"""Fixture GRIB 3x2 sintetiche; nessun download o ritaglio del file reale."""
+"""Archivi ICON-EU simulati e campione GRIB2 nativo con bitmap ritagliata."""
 
-import bz2
+from dataclasses import replace
 from datetime import datetime, timezone
+import gzip
 from http.client import IncompleteRead
 from io import BytesIO
+from pathlib import Path
 import struct
-from types import SimpleNamespace
 from urllib.error import HTTPError, URLError
+from uuid import UUID
 
 import numpy as np
 import pytest
 
+from pipeline import source_dwd
 from pipeline.encode import read_png
+from pipeline.grib2 import Grid, UnstructuredGrid, decode
 from pipeline.source_dwd import (
     DWDError, DWDSource, RunNotAvailable, build_precip_eu, forecast_url, north_south,
 )
 
 
 RUN = datetime(2026, 11, 2, tzinfo=timezone.utc)
+NATIVE_GRID = UnstructuredGrid(6, 6, 0x01023E, 1, UUID("3628c150-7fbc-4e3b-8413-9890094d2c60"))
 
 
-def synthetic_grib(values=(1, 2, 3, 4, 5, 6), *, scanning=64, number=8):
+def synthetic_grib(values=(2, 5, 3, 6, 4, 1), *, number=8, grid=NATIVE_GRID):
     def section(number, length):
         result = bytearray(length)
         struct.pack_into(">I", result, 0, length)
         result[4] = number
         return result
 
-    s3 = section(3, 72)
-    struct.pack_into(">I", s3, 6, 6)
-    struct.pack_into(">II", s3, 30, 3, 2)
-    struct.pack_into(">II", s3, 38, 0xFFFFFFFF, 0xFFFFFFFF)
-    for offset, value in ((46, 29_500_000), (50, 336_500_000),
-                          (55, 29_562_500), (59, 336_625_000),
-                          (63, 62_500), (67, 62_500)):
-        struct.pack_into(">I", s3, offset, value)
-    s3[71] = scanning
+    s3 = section(3, 35)
+    struct.pack_into(">I", s3, 6, grid.point_count)
+    struct.pack_into(">H", s3, 12, 101)
+    s3[14] = grid.earth_shape
+    s3[15:18] = grid.grid_number.to_bytes(3, "big")
+    s3[18] = grid.grid_in_reference
+    s3[19:35] = grid.uuid.bytes
     s4 = section(4, 34)
     s4[9:11] = bytes((1, number))
     s5 = section(5, 21)
-    struct.pack_into(">I", s5, 5, 6)
+    struct.pack_into(">I", s5, 5, len(values))
     s5[19] = 8
-    s7 = section(7, 11)
+    s7 = section(7, 5 + len(values))
     s7[5:] = bytes(values)
     sections = bytes(s3 + s4 + s5 + s7)
     return b"GRIB\x00\x00\x00\x02" + struct.pack(">Q", 20 + len(sections)) + sections + b"7777"
@@ -59,29 +62,38 @@ def http_error(request, code, headers=None):
 
 def synthetic_source(*, missing=None, payload=None, **options):
     calls = []
-    compressed = bz2.compress(payload if payload is not None else synthetic_grib())
+    payload = payload if payload is not None else synthetic_grib()
 
     def opener(request, timeout):
         calls.append((request.full_url, request.method, timeout))
-        step = int(request.full_url.split("_")[-3])
+        step = int(request.full_url.rsplit("/", 1)[1][2:5])
         if request.method == "HEAD":
             return response()
         if step == missing:
             raise http_error(request, 404)
-        return response(compressed)
+        return response(payload)
 
     source = DWDSource(opener=opener, **options)
     source.latest_run = lambda: RUN
     return source, calls
 
 
-@pytest.mark.parametrize("run,step", [("2026110200", 0), ("2026110206", 6),
-                                      ("2026110212", 72), ("2026110118", 1)])
-def test_forecast_url(run, step):
-    assert forecast_url(run, step) == (
-        f"https://opendata.dwd.de/weather/nwp/icon-eu/grib/{run[-2:]}/tot_prec/"
-        f"icon-eu_europe_regular-lat-lon_single-level_{run}_{step:03d}_TOT_PREC.grib2.bz2"
-    )
+@pytest.fixture
+def tiny_index(monkeypatch):
+    grid = Grid(3, 2, 29.5, 336.5, 29.5625, 336.625, 0.0625, 0.0625, 64)
+    indices = np.array([[5, 0, 2], [4, 1, 3]], dtype=np.int32)
+    monkeypatch.setattr(source_dwd, "ICON_EU_GRID", grid)
+    monkeypatch.setattr(source_dwd, "_load_nn_index", lambda: source_dwd._NearestIndex(indices, NATIVE_GRID))
+
+
+@pytest.mark.parametrize("run,step,variable,suffix", [
+    ("2026120400", 72, "tot_prec", "TOT_PREC/r/2026-12-04T00%3A00/s/PT072H00M.grib2"),
+    ("2026120406", 12, "ww", "WW/r/2026-12-04T06%3A00/s/PT012H00M.grib2"),
+    ("2026120412", 48, "ww", "WW/r/2026-12-04T12%3A00/s/PT048H00M.grib2"),
+    ("2026120318", 0, "tot_prec", "TOT_PREC/r/2026-12-03T18%3A00/s/PT000H00M.grib2"),
+])
+def test_forecast_url(run, step, variable, suffix):
+    assert forecast_url(run, step, variable) == f"https://opendata.dwd.de/weather/nwp/v1/m/icon-eu/p/{suffix}"
 
 
 def test_latest_run_probes_072_newest_first_and_handles_day_boundary():
@@ -89,7 +101,7 @@ def test_latest_run_probes_072_newest_first_and_handles_day_boundary():
 
     def opener(request, timeout):
         calls.append(request)
-        if "2026110118" not in request.full_url:
+        if request.full_url != forecast_url("2026110118", 72):
             raise http_error(request, 404)
         return response()
 
@@ -134,7 +146,7 @@ def test_latest_run_with_ww_distinguishes_connection_failure_from_404():
 
     def opener(request, timeout):
         calls.append(request.full_url)
-        if "/ww/" in request.full_url:
+        if "/WW/" in request.full_url:
             raise URLError("DWD irraggiungibile")
         return response()
 
@@ -164,7 +176,14 @@ def test_head_fallback_reads_only_one_byte_even_if_range_ignored():
     assert len(calls) == 2
 
 
-def test_download_decompresses_and_reorders_synthetic_grib():
+def test_decodes_unstructured_grid_in_native_order():
+    field, = decode(synthetic_grib())
+    assert field.grid == NATIVE_GRID
+    assert field.values.shape == (6,)
+    np.testing.assert_array_equal(field.values, [2, 5, 3, 6, 4, 1])
+
+
+def test_download_applies_index_and_reorders_synthetic_grib(tiny_index):
     source, _ = synthetic_source()
     values, grid = north_south(source.download_total(RUN, 1))
     np.testing.assert_array_equal(values, [[4, 5, 6], [1, 2, 3]])
@@ -173,7 +192,45 @@ def test_download_decompresses_and_reorders_synthetic_grib():
                     "dlat": 0.0625, "dlon": 0.0625, "scanning_mode": 0}
 
 
-def test_complete_manifest_has_exact_contract_keys_and_times(tmp_path):
+def test_real_ww_archive_remaps_to_historical_grid():
+    # WW 2026-12-04 00 UTC +12 h. La bitmap lascia sette valori originali,
+    # ricodificati in CCSDS, sui rispettivi indici nativi della griglia intera.
+    path = Path(__file__).with_name("fixtures") / "icon-eu-2026120400-012-ww-sparse.grib2.gz"
+    payload = gzip.decompress(path.read_bytes())
+    run = "2026120400"
+
+    def opener(request, timeout):
+        assert request.full_url == forecast_url(run, 12, "ww")
+        assert request.method == "GET"
+        return response(payload)
+
+    field = DWDSource(opener=opener).download_weather(run, 12)
+    assert (field.grid.scanning_mode, field.data_template, field.parameter) == (64, 42, "ww")
+    values, grid = north_south(field, allow_missing=True)
+    assert grid == {"width": 1377, "height": 657, "lat0": 70.5, "lon0": -23.5,
+                    "dlat": 0.0625, "dlon": 0.0625, "scanning_mode": 0}
+    assert values.shape == (657, 1377)
+    # Celle confrontate con la ricerca sferica esaustiva sulle coordinate DWD.
+    expected = {(0, 0): 71, (0, 1376): 3, (656, 0): 2, (656, 1376): 3,
+                (458, 576): 0, (297, 280): 80, (520, 1116): 95}
+    for cell, code in expected.items():
+        assert values[cell] == code
+    assert np.isnan(values[0, 600])
+
+
+@pytest.mark.parametrize("change,values,observed", [
+    ({"uuid": UUID(int=1)}, (1, 2, 3, 4, 5, 6), "00000000-0000-0000-0000-000000000001"),
+    ({"grid_number": 456789}, (1, 2, 3, 4, 5, 6), "grid_number=456789"),
+    ({"point_count": 5}, (1, 2, 3, 4, 5), "point_count=5"),
+])
+def test_download_rejects_mismatched_native_grid(tiny_index, change, values, observed):
+    payload = synthetic_grib(values, grid=replace(NATIVE_GRID, **change))
+    source, _ = synthetic_source(payload=payload)
+    with pytest.raises(DWDError, match=rf"griglia nativa ICON-EU.*osservata.*{observed}"):
+        source.download_total(RUN, 1)
+
+
+def test_complete_manifest_has_exact_contract_keys_and_times(tmp_path, tiny_index):
     source, calls = synthetic_source()
     entry = build_precip_eu(tmp_path, source)
     assert set(entry) == {"model", "run", "attribution", "license", "grid", "encoding",
@@ -202,9 +259,9 @@ def test_complete_manifest_has_exact_contract_keys_and_times(tmp_path):
     assert not (tmp_path / "precip_eu/000.png").exists()
 
 
-def test_negative_differences_clipped_without_metre_conversion(tmp_path):
-    payloads = {1: synthetic_grib((2, 4, 6, 8, 10, 12)),
-                2: synthetic_grib((1, 3, 5, 7, 9, 16))}
+def test_negative_differences_clipped_without_metre_conversion(tmp_path, tiny_index):
+    payloads = {1: synthetic_grib((4, 10, 6, 12, 8, 2)),
+                2: synthetic_grib((3, 9, 5, 16, 7, 1))}
     source, _ = synthetic_source()
     original = source.download_total
 
@@ -223,28 +280,33 @@ def test_negative_differences_clipped_without_metre_conversion(tmp_path):
 
 @pytest.mark.parametrize("payload", [b"corrotto", synthetic_grib(number=193),
                                      synthetic_grib() + synthetic_grib()])
-def test_corrupt_or_wrong_parameter_rejected(payload):
+def test_corrupt_or_wrong_parameter_rejected(payload, tiny_index):
     source, _ = synthetic_source(payload=payload)
     with pytest.raises((DWDError, ValueError)):
         source.download_total(RUN, 1)
 
 
-def test_real_dwd_parameter_code_52_accepted():
+def test_real_dwd_parameter_code_52_accepted(tiny_index):
     # Il file vero del DWD codifica TOT_PREC come 0.1.52 (corsa 2026110200): deve passare.
     source, _ = synthetic_source(payload=synthetic_grib(number=52))
     field = source.download_total(RUN, 1)
     assert field.number == 52
 
 
-def test_nonfinite_domain_and_unexpected_scanning_rejected():
+def test_download_weather_rejects_a_different_grib_parameter(tiny_index):
+    source, _ = synthetic_source()
+    with pytest.raises(DWDError, match="diverso da ww"):
+        source.download_weather(RUN, 12)
+
+
+def test_nonfinite_domain_and_unexpected_scanning_rejected(tiny_index):
     source, _ = synthetic_source()
     field = source.download_total(RUN, 1)
     field.values[0, 0] = np.nan
     with pytest.raises(DWDError, match="incompleto"):
         north_south(field)
-    source, _ = synthetic_source(payload=synthetic_grib(scanning=0))
     with pytest.raises(DWDError, match="scanning"):
-        north_south(source.download_total(RUN, 1))
+        north_south(replace(field, grid=replace(field.grid, scanning_mode=0)))
 
 
 @pytest.mark.parametrize("error", ["503", "url", "timeout", "incomplete"])
@@ -302,7 +364,7 @@ def test_budgets_bound_requests_and_retry_after(total, request_budget, expected)
     assert timeouts == [expected]
 
 
-def test_total_budget_covers_all_downloads_and_encoding(tmp_path):
+def test_total_budget_covers_all_downloads_and_encoding(tmp_path, tiny_index):
     now = [0.0]
     source, calls = synthetic_source(clock=lambda: now[0], total_budget=1)
     original = source.download_total

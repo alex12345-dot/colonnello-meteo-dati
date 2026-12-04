@@ -11,11 +11,11 @@ import numpy as np
 import pytest
 
 from pipeline.build import build
-from pipeline.grib2 import Grid
+from pipeline.grib2 import Grid, decode
 from pipeline.source_dwd import DWDSource, DWDError, forecast_url, north_south
 from pipeline.temporali_eu import build_temporali_eu, classify_weather
 from pipeline.tests.test_build import OfflineSource
-from pipeline.tests.test_source_dwd import response, synthetic_grib, synthetic_source
+from pipeline.tests.test_source_dwd import response, synthetic_source, tiny_index
 
 
 RUN = datetime(2026, 11, 20, tzinfo=timezone.utc)
@@ -24,12 +24,8 @@ FIXTURE = Path(__file__).parent / "fixtures/icon-eu-2026112000-012-ww-crop.grib2
 
 @pytest.fixture
 def real_weather_field():
-    def opener(request, timeout):
-        assert request.full_url == forecast_url(RUN, 12, "ww")
-        assert request.method == "GET"
-        return response(FIXTURE.read_bytes())
-
-    return DWDSource(opener=opener).download_weather(RUN, 12)
+    field, = decode(bz2.decompress(FIXTURE.read_bytes()))
+    return field
 
 
 def test_decodes_real_dwd_ccsds_crop(real_weather_field):
@@ -46,12 +42,6 @@ def test_decodes_real_dwd_ccsds_crop(real_weather_field):
     expected[3, 3] = 1
     np.testing.assert_array_equal(classes, expected)
     assert unknown == {}
-
-
-def test_download_weather_rejects_a_different_grib_parameter():
-    source = DWDSource(opener=lambda request, timeout: response(bz2.compress(synthetic_grib())))
-    with pytest.raises(DWDError, match="diverso da ww"):
-        source.download_weather(RUN, 12)
 
 
 def test_maps_wmo_codes_preserving_nodata_and_unknowns():
@@ -79,7 +69,7 @@ def png_pixels(path):
 
 
 @pytest.fixture
-def simulated_dwd(real_weather_field):
+def simulated_dwd(real_weather_field, tiny_index):
     # Ritaglio piu' una corona di un pixel per collaudare anche scarto e scansione.
     grid = Grid(435, 275, 34.9375, 353.9375, 52.0625, 21.0625, 0.0625, 0.0625, 64)
     values = np.full(grid.shape, 99.0)

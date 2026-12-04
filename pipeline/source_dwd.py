@@ -1,31 +1,38 @@
-"""Dati ICON-EU DWD: HTTP limitato, bz2 e GRIB2 senza ecCodes."""
+"""Dati ICON-EU DWD dall'archivio v1, ricampionati sulla griglia pubblicata."""
 
 from __future__ import annotations
 
-import bz2
+from dataclasses import asdict, dataclass, replace
 from datetime import datetime, timedelta
+from functools import lru_cache
 from http.client import HTTPException
+import json
 from pathlib import Path
 import sys
 import time
 from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
+from uuid import UUID
+from zipfile import BadZipFile
 
 import numpy as np
 
 try:
     from pipeline.encode import encode_precip_rate
-    from pipeline.grib2 import decode_message, iter_messages
+    from pipeline.grib2 import Grid, UnstructuredGrid, decode_message, iter_messages
     from pipeline.source_ecmwf import candidate_runs, normalize_run, run_id, _retry_after_seconds
 except ModuleNotFoundError:
     from encode import encode_precip_rate
-    from grib2 import decode_message, iter_messages
+    from grib2 import Grid, UnstructuredGrid, decode_message, iter_messages
     from source_ecmwf import candidate_runs, normalize_run, run_id, _retry_after_seconds
 
 
-BASE_URL = "https://opendata.dwd.de/weather/nwp/icon-eu/grib"
+BASE_URL = "https://opendata.dwd.de/weather/nwp/v1/m/icon-eu"
 TRANSIENT_STATUS = frozenset({408, 429, 500, 502, 503, 504})
 TERMINAL_STEPS = {"tot_prec": 72, "ww": 48}
+ICON_EU_GRID = Grid(ni=1377, nj=657, lat1=29.5, lon1=336.5, lat2=70.5, lon2=62.5,
+                    di=0.0625, dj=0.0625, scanning_mode=64)
+NN_INDEX_PATH = Path(__file__).with_name("data") / "icon_eu_nn_0p0625.npz"
 
 
 class DWDError(RuntimeError):
@@ -36,6 +43,32 @@ class RunNotAvailable(DWDError):
     pass
 
 
+@dataclass(frozen=True)
+class _NearestIndex:
+    indices: np.ndarray
+    native_grid: UnstructuredGrid
+
+
+@lru_cache(maxsize=1)
+def _load_nn_index() -> _NearestIndex:
+    try:
+        with np.load(NN_INDEX_PATH, allow_pickle=False) as archive:
+            target = json.loads(archive["target_grid"].item())
+            native = json.loads(archive["native_grid"].item())
+            native["uuid"] = UUID(str(native["uuid"]))
+            native_grid = UnstructuredGrid(**native)
+            indices = archive["indices"]
+    except (OSError, EOFError, BadZipFile, ValueError, TypeError, KeyError) as exc:
+        raise DWDError(f"indice ICON-EU illeggibile ({NN_INDEX_PATH.name}): {exc}") from exc
+    if target != asdict(ICON_EU_GRID):
+        raise DWDError(f"griglia di arrivo dell'indice ICON-EU inattesa: {target}")
+    if (indices.shape != ICON_EU_GRID.shape or indices.dtype != np.int32
+            or indices.min() < 0 or indices.max() >= native_grid.point_count):
+        raise DWDError(f"indici ICON-EU incompatibili con la griglia: {NN_INDEX_PATH.name}")
+    indices.setflags(write=False)
+    return _NearestIndex(indices, native_grid)
+
+
 def forecast_url(run: str | datetime, step: int, variable: str = "tot_prec") -> str:
     stamp = normalize_run(run)
     if stamp.hour not in (0, 6, 12, 18) or stamp.minute or stamp.second:
@@ -43,8 +76,8 @@ def forecast_url(run: str | datetime, step: int, variable: str = "tot_prec") -> 
     if variable not in TERMINAL_STEPS or not 0 <= step <= TERMINAL_STEPS[variable]:
         raise ValueError(f"variabile o passo ICON-EU non supportato: {variable} +{step}h")
     return (
-        f"{BASE_URL}/{stamp:%H}/{variable}/"
-        f"icon-eu_europe_regular-lat-lon_single-level_{run_id(stamp)}_{step:03d}_{variable.upper()}.grib2.bz2"
+        f"{BASE_URL}/p/{variable.upper()}/r/{stamp:%Y-%m-%dT%H}%3A00/"
+        f"s/PT{step:03d}H00M.grib2"
     )
 
 
@@ -151,11 +184,17 @@ class DWDSource:
         raise RunNotAvailable("nessuna corsa ICON-EU completa entro quattro corse precedenti")
 
     def _download_field(self, run, step, variable):
-        payload = bz2.decompress(self._request(forecast_url(run, step, variable)))
+        payload = self._request(forecast_url(run, step, variable))
         messages = list(iter_messages(payload))
         if len(messages) != 1:
             raise DWDError(f"atteso un GRIB ICON-EU, trovati {len(messages)}")
         field = decode_message(messages[0])
+        index = _load_nn_index()
+        if field.grid != index.native_grid:
+            raise DWDError(f"griglia nativa ICON-EU diversa dall'indice per {variable} +{step}h: "
+                           f"osservata {field.grid}, attesa {index.native_grid}")
+        # L'indice segue la scansione 64 del Grid storico: righe da sud a nord.
+        field = replace(field, grid=ICON_EU_GRID, values=field.values[index.indices])
         self.check_budget()
         return field
 
