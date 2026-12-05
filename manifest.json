@@ -1,0 +1,3673 @@
+{
+  "model": "ifs",
+  "run": "2026120512",
+  "grid": {
+    "width": 1440,
+    "height": 721,
+    "lat0": 90.0,
+    "lon0": -180.0,
+    "dlat": 0.25,
+    "dlon": 0.25,
+    "scanning_mode": 0
+  },
+  "layers": [
+    "wind10m",
+    "t2m",
+    "precip",
+    "gust",
+    "msl",
+    "tcc",
+    "rh2m",
+    "cape",
+    "snow",
+    "swh",
+    "precip_rate"
+  ],
+  "steps": [
+    {
+      "step": 0,
+      "valid_time": "2026-12-05T12:00:00Z",
+      "layers": {
+        "wind10m": {
+          "url": "wind10m/000.png",
+          "encoding": "rgba8",
+          "channels": {
+            "u": "R",
+            "v": "G",
+            "mask": "A"
+          },
+          "min": [
+            -21.893707275390625,
+            -21.604782104492188
+          ],
+          "max": [
+            29.231292724609375,
+            22.426467895507812
+          ],
+          "quantization_step": [
+            0.20049019607843138,
+            0.17267156862745098
+          ],
+          "units": "m/s"
+        },
+        "t2m": {
+          "url": "t2m/000.png",
+          "encoding": "grayscale8",
+          "min": 224.4635009765625,
+          "max": 318.4635009765625,
+          "quantization_step": 0.3686274509803922,
+          "units": "K"
+        },
+        "precip": {
+          "url": "precip/000.png",
+          "encoding": "grayscale8",
+          "min": 0.0,
+          "max": 0.0,
+          "quantization_step": 0.0,
+          "units": "m"
+        },
+        "gust": {
+          "url": "gust/000.png",
+          "encoding": "grayscale8",
+          "min": 0.0,
+          "max": 0.0,
+          "quantization_step": 0.0,
+          "period_hours": 0,
+          "units": "m/s"
+        },
+        "msl": {
+          "url": "msl/000.png",
+          "encoding": "grayscale8",
+          "min": 93284.75,
+          "max": 104044.75,
+          "quantization_step": 42.19607843137255,
+          "units": "Pa"
+        },
+        "tcc": {
+          "url": "tcc/000.png",
+          "encoding": "grayscale8",
+          "min": 0.0,
+          "max": 1.0,
+          "quantization_step": 0.00392156862745098,
+          "units": "0-1"
+        },
+        "rh2m": {
+          "url": "rh2m/000.png",
+          "encoding": "grayscale8",
+          "min": 4.950835317683104,
+          "max": 100.0,
+          "quantization_step": 0.3727418222835957,
+          "units": "%"
+        },
+        "cape": {
+          "url": "cape/000.png",
+          "encoding": "grayscale8",
+          "min": 0.0,
+          "max": 6480.0,
+          "quantization_step": 25.41176470588235,
+          "units": "J/kg"
+        },
+        "snow": {
+          "url": "snow/000.png",
+          "encoding": "grayscale8",
+          "min": 0.0,
+          "max": 0.0,
+          "quantization_step": 0.0,
+          "units": "m"
+        },
+        "swh": {
+          "url": "swh/000.png",
+          "encoding": "rgba8",
+          "channels": {
+            "value": "R",
+            "mask": "A"
+          },
+          "min": 0.0044064000248909,
+          "max": 15.348156400024891,
+          "quantization_step": 0.06017156862745098,
+          "units": "m"
+        }
+      }
+    },
+    {
+      "step": 3,
+      "valid_time": "2026-12-05T15:00:00Z",
+      "layers": {
+        "wind10m": {
+          "url": "wind10m/003.png",
+          "encoding": "rgba8",
+          "channels": {
+            "u": "R",
+            "v": "G",
+            "mask": "A"
+          },
+          "min": [
+            -20.944854736328125,
+            -22.049636840820312
+          ],
+          "max": [
+            27.273895263671875,
+            22.044113159179688
+          ],
+          "quantization_step": [
+            0.18909313725490196,
+            0.17291666666666666
+          ],
+          "units": "m/s"
+        },
+        "t2m": {
+          "url": "t2m/003.png",
+          "encoding": "grayscale8",
+          "min": 224.3655548095703,
+          "max": 314.6155548095703,
+          "quantization_step": 0.353921568627451,
+          "units": "K"
+        },
+        "precip": {
+          "url": "precip/003.png",
+          "encoding": "grayscale8",
+          "min": 0.0,
+          "max": 0.1419677734375,
+          "quantization_step": 0.0005567363664215686,
+          "units": "m"
+        },
+        "gust": {
+          "url": "gust/003.png",
+          "encoding": "grayscale8",
+          "min": 0.19333934783935547,
+          "max": 39.755839347839355,
+          "quantization_step": 0.15514705882352942,
+          "period_hours": 1,
+          "units": "m/s"
+        },
+        "msl": {
+          "url": "msl/003.png",
+          "encoding": "grayscale8",
+          "min": 93297.6875,
+          "max": 104025.6875,
+          "quantization_step": 42.07058823529412,
+          "units": "Pa"
+        },
+        "tcc": {
+          "url": "tcc/003.png",
+          "encoding": "grayscale8",
+          "min": 0.0,
+          "max": 1.0,
+          "quantization_step": 0.00392156862745098,
+          "units": "0-1"
+        },
+        "rh2m": {
+          "url": "rh2m/003.png",
+          "encoding": "grayscale8",
+          "min": 5.12914944373691,
+          "max": 100.0,
+          "quantization_step": 0.37204255120103175,
+          "units": "%"
+        },
+        "cape": {
+          "url": "cape/003.png",
+          "encoding": "grayscale8",
+          "min": 0.0,
+          "max": 6160.0,
+          "quantization_step": 24.15686274509804,
+          "units": "J/kg"
+        },
+        "snow": {
+          "url": "snow/003.png",
+          "encoding": "grayscale8",
+          "min": 0.0,
+          "max": 0.009821653366088867,
+          "quantization_step": 3.851628771015242e-05,
+          "units": "m"
+        },
+        "swh": {
+          "url": "swh/003.png",
+          "encoding": "rgba8",
+          "channels": {
+            "value": "R",
+            "mask": "A"
+          },
+          "min": 0.004402652382850647,
+          "max": 15.20752765238285,
+          "quantization_step": 0.05962009803921569,
+          "units": "m"
+        },
+        "precip_rate": {
+          "url": "precip_rate/003.png",
+          "encoding": "grayscale8",
+          "transform": "sqrt",
+          "min": 0.0,
+          "max": 6.879141744856937,
+          "quantization_step": 0.02697702645041936,
+          "interval_hours": 3,
+          "units": "mm/h"
+        }
+      }
+    },
+    {
+      "step": 6,
+      "valid_time": "2026-12-05T18:00:00Z",
+      "layers": {
+        "wind10m": {
+          "url": "wind10m/006.png",
+          "encoding": "rgba8",
+          "channels": {
+            "u": "R",
+            "v": "G",
+            "mask": "A"
+          },
+          "min": [
+            -22.165985107421875,
+            -22.841293334960938
+          ],
+          "max": [
+            26.021514892578125,
+            21.471206665039062
+          ],
+          "quantization_step": [
+            0.1889705882352941,
+            0.17377450980392156
+          ],
+          "units": "m/s"
+        },
+        "t2m": {
+          "url": "t2m/006.png",
+          "encoding": "grayscale8",
+          "min": 224.81640625,
+          "max": 313.31640625,
+          "quantization_step": 0.34705882352941175,
+          "units": "K"
+        },
+        "precip": {
+          "url": "precip/006.png",
+          "encoding": "grayscale8",
+          "min": 0.0,
+          "max": 0.2249755859375,
+          "quantization_step": 0.000882257199754902,
+          "units": "m"
+        },
+        "gust": {
+          "url": "gust/006.png",
+          "encoding": "grayscale8",
+          "min": 0.21367180347442627,
+          "max": 38.588671803474426,
+          "quantization_step": 0.15049019607843137,
+          "period_hours": 1,
+          "units": "m/s"
+        },
+        "msl": {
+          "url": "msl/006.png",
+          "encoding": "grayscale8",
+          "min": 93484.625,
+          "max": 104060.625,
+          "quantization_step": 41.47450980392157,
+          "units": "Pa"
+        },
+        "tcc": {
+          "url": "tcc/006.png",
+          "encoding": "grayscale8",
+          "min": 0.0,
+          "max": 1.0,
+          "quantization_step": 0.00392156862745098,
+          "units": "0-1"
+        },
+        "rh2m": {
+          "url": "rh2m/006.png",
+          "encoding": "grayscale8",
+          "min": 4.401951364479148,
+          "max": 100.0,
+          "quantization_step": 0.3748943083745916,
+          "units": "%"
+        },
+        "cape": {
+          "url": "cape/006.png",
+          "encoding": "grayscale8",
+          "min": 0.0,
+          "max": 5960.0,
+          "quantization_step": 23.372549019607842,
+          "units": "J/kg"
+        },
+        "snow": {
+          "url": "snow/006.png",
+          "encoding": "grayscale8",
+          "min": 0.0,
+          "max": 0.022783756256103516,
+          "quantization_step": 8.934806374942555e-05,
+          "units": "m"
+        },
+        "swh": {
+          "url": "swh/006.png",
+          "encoding": "rgba8",
+          "channels": {
+            "value": "R",
+            "mask": "A"
+          },
+          "min": 0.004402756690979004,
+          "max": 14.379402756690979,
+          "quantization_step": 0.056372549019607844,
+          "units": "m"
+        },
+        "precip_rate": {
+          "url": "precip_rate/006.png",
+          "encoding": "grayscale8",
+          "transform": "sqrt",
+          "min": 0.0,
+          "max": 5.408898676794873,
+          "quantization_step": 0.021211367359979895,
+          "interval_hours": 3,
+          "units": "mm/h"
+        }
+      }
+    },
+    {
+      "step": 9,
+      "valid_time": "2026-12-05T21:00:00Z",
+      "layers": {
+        "wind10m": {
+          "url": "wind10m/009.png",
+          "encoding": "rgba8",
+          "channels": {
+            "u": "R",
+            "v": "G",
+            "mask": "A"
+          },
+          "min": [
+            -20.21014404296875,
+            -21.8377685546875
+          ],
+          "max": [
+            25.69610595703125,
+            21.2872314453125
+          ],
+          "quantization_step": [
+            0.18002450980392157,
+            0.16911764705882354
+          ],
+          "units": "m/s"
+        },
+        "t2m": {
+          "url": "t2m/009.png",
+          "encoding": "grayscale8",
+          "min": 225.1112518310547,
+          "max": 311.3612518310547,
+          "quantization_step": 0.3382352941176471,
+          "units": "K"
+        },
+        "precip": {
+          "url": "precip/009.png",
+          "encoding": "grayscale8",
+          "min": 0.0,
+          "max": 0.23712158203125,
+          "quantization_step": 0.0009298885569852941,
+          "units": "m"
+        },
+        "gust": {
+          "url": "gust/009.png",
+          "encoding": "grayscale8",
+          "min": 0.15599840879440308,
+          "max": 37.5309984087944,
+          "quantization_step": 0.1465686274509804,
+          "period_hours": 1,
+          "units": "m/s"
+        },
+        "msl": {
+          "url": "msl/009.png",
+          "encoding": "grayscale8",
+          "min": 93546.75,
+          "max": 104062.75,
+          "quantization_step": 41.23921568627451,
+          "units": "Pa"
+        },
+        "tcc": {
+          "url": "tcc/009.png",
+          "encoding": "grayscale8",
+          "min": 0.0,
+          "max": 1.0,
+          "quantization_step": 0.00392156862745098,
+          "units": "0-1"
+        },
+        "rh2m": {
+          "url": "rh2m/009.png",
+          "encoding": "grayscale8",
+          "min": 3.8402348569111697,
+          "max": 100.0,
+          "quantization_step": 0.37709711820819153,
+          "units": "%"
+        },
+        "cape": {
+          "url": "cape/009.png",
+          "encoding": "grayscale8",
+          "min": 0.0,
+          "max": 5752.0,
+          "quantization_step": 22.55686274509804,
+          "units": "J/kg"
+        },
+        "snow": {
+          "url": "snow/009.png",
+          "encoding": "grayscale8",
+          "min": 0.0,
+          "max": 0.036431312561035156,
+          "quantization_step": 0.0001428678923962163,
+          "units": "m"
+        },
+        "swh": {
+          "url": "swh/009.png",
+          "encoding": "rgba8",
+          "channels": {
+            "value": "R",
+            "mask": "A"
+          },
+          "min": 0.004401091486215591,
+          "max": 13.848151091486216,
+          "quantization_step": 0.05428921568627451,
+          "units": "m"
+        },
+        "precip_rate": {
+          "url": "precip_rate/009.png",
+          "encoding": "grayscale8",
+          "transform": "sqrt",
+          "min": 0.0,
+          "max": 5.095123792248166,
+          "quantization_step": 0.019980877616659475,
+          "interval_hours": 3,
+          "units": "mm/h"
+        }
+      }
+    },
+    {
+      "step": 12,
+      "valid_time": "2026-12-06T00:00:00Z",
+      "layers": {
+        "wind10m": {
+          "url": "wind10m/012.png",
+          "encoding": "rgba8",
+          "channels": {
+            "u": "R",
+            "v": "G",
+            "mask": "A"
+          },
+          "min": [
+            -21.927322387695312,
+            -21.566513061523438
+          ],
+          "max": [
+            25.166427612304688,
+            20.995986938476562
+          ],
+          "quantization_step": [
+            0.18468137254901962,
+            0.16691176470588234
+          ],
+          "units": "m/s"
+        },
+        "t2m": {
+          "url": "t2m/012.png",
+          "encoding": "grayscale8",
+          "min": 225.0943603515625,
+          "max": 314.0943603515625,
+          "quantization_step": 0.34901960784313724,
+          "units": "K"
+        },
+        "precip": {
+          "url": "precip/012.png",
+          "encoding": "grayscale8",
+          "min": 0.0,
+          "max": 0.2381591796875,
+          "quantization_step": 0.0009339575674019608,
+          "units": "m"
+        },
+        "gust": {
+          "url": "gust/012.png",
+          "encoding": "grayscale8",
+          "min": 0.15939557552337646,
+          "max": 38.15939557552338,
+          "quantization_step": 0.14901960784313725,
+          "period_hours": 1,
+          "units": "m/s"
+        },
+        "msl": {
+          "url": "msl/012.png",
+          "encoding": "grayscale8",
+          "min": 93591.75,
+          "max": 104255.75,
+          "quantization_step": 41.819607843137256,
+          "units": "Pa"
+        },
+        "tcc": {
+          "url": "tcc/012.png",
+          "encoding": "grayscale8",
+          "min": 0.0,
+          "max": 1.0,
+          "quantization_step": 0.00392156862745098,
+          "units": "0-1"
+        },
+        "rh2m": {
+          "url": "rh2m/012.png",
+          "encoding": "grayscale8",
+          "min": 7.3002142523447455,
+          "max": 100.0,
+          "quantization_step": 0.36352857155943236,
+          "units": "%"
+        },
+        "cape": {
+          "url": "cape/012.png",
+          "encoding": "grayscale8",
+          "min": 0.0,
+          "max": 5864.0,
+          "quantization_step": 22.99607843137255,
+          "units": "J/kg"
+        },
+        "snow": {
+          "url": "snow/012.png",
+          "encoding": "grayscale8",
+          "min": 0.0,
+          "max": 0.04322338104248047,
+          "quantization_step": 0.00016950345506855087,
+          "units": "m"
+        },
+        "swh": {
+          "url": "swh/012.png",
+          "encoding": "rgba8",
+          "channels": {
+            "value": "R",
+            "mask": "A"
+          },
+          "min": 0.004403002560138702,
+          "max": 13.535653002560139,
+          "quantization_step": 0.05306372549019608,
+          "units": "m"
+        },
+        "precip_rate": {
+          "url": "precip_rate/012.png",
+          "encoding": "grayscale8",
+          "transform": "sqrt",
+          "min": 0.0,
+          "max": 5.626446573252666,
+          "quantization_step": 0.02206449636569673,
+          "interval_hours": 3,
+          "units": "mm/h"
+        }
+      }
+    },
+    {
+      "step": 15,
+      "valid_time": "2026-12-06T03:00:00Z",
+      "layers": {
+        "wind10m": {
+          "url": "wind10m/015.png",
+          "encoding": "rgba8",
+          "channels": {
+            "u": "R",
+            "v": "G",
+            "mask": "A"
+          },
+          "min": [
+            -20.724777221679688,
+            -22.619125366210938
+          ],
+          "max": [
+            24.525222778320312,
+            21.162124633789062
+          ],
+          "quantization_step": [
+            0.17745098039215687,
+            0.17169117647058824
+          ],
+          "units": "m/s"
+        },
+        "t2m": {
+          "url": "t2m/015.png",
+          "encoding": "grayscale8",
+          "min": 225.67124938964844,
+          "max": 317.92124938964844,
+          "quantization_step": 0.36176470588235293,
+          "units": "K"
+        },
+        "precip": {
+          "url": "precip/015.png",
+          "encoding": "grayscale8",
+          "min": 0.0,
+          "max": 0.251953125,
+          "quantization_step": 0.0009880514705882353,
+          "units": "m"
+        },
+        "gust": {
+          "url": "gust/015.png",
+          "encoding": "grayscale8",
+          "min": 0.14921563863754272,
+          "max": 41.02421563863754,
+          "quantization_step": 0.16029411764705884,
+          "period_hours": 1,
+          "units": "m/s"
+        },
+        "msl": {
+          "url": "msl/015.png",
+          "encoding": "grayscale8",
+          "min": 93679.0,
+          "max": 104311.0,
+          "quantization_step": 41.694117647058825,
+          "units": "Pa"
+        },
+        "tcc": {
+          "url": "tcc/015.png",
+          "encoding": "grayscale8",
+          "min": 0.0,
+          "max": 1.0,
+          "quantization_step": 0.00392156862745098,
+          "units": "0-1"
+        },
+        "rh2m": {
+          "url": "rh2m/015.png",
+          "encoding": "grayscale8",
+          "min": 7.544618828305914,
+          "max": 100.0,
+          "quantization_step": 0.3625701222419376,
+          "units": "%"
+        },
+        "cape": {
+          "url": "cape/015.png",
+          "encoding": "grayscale8",
+          "min": 0.0,
+          "max": 5768.0,
+          "quantization_step": 22.619607843137256,
+          "units": "J/kg"
+        },
+        "snow": {
+          "url": "snow/015.png",
+          "encoding": "grayscale8",
+          "min": 0.0,
+          "max": 0.04528331756591797,
+          "quantization_step": 0.0001775816375134038,
+          "units": "m"
+        },
+        "swh": {
+          "url": "swh/015.png",
+          "encoding": "rgba8",
+          "channels": {
+            "value": "R",
+            "mask": "A"
+          },
+          "min": 0.004407808184623718,
+          "max": 13.113782808184624,
+          "quantization_step": 0.051409313725490194,
+          "units": "m"
+        },
+        "precip_rate": {
+          "url": "precip_rate/015.png",
+          "encoding": "grayscale8",
+          "transform": "sqrt",
+          "min": 0.0,
+          "max": 5.624638298556035,
+          "quantization_step": 0.02205740509237661,
+          "interval_hours": 3,
+          "units": "mm/h"
+        }
+      }
+    },
+    {
+      "step": 18,
+      "valid_time": "2026-12-06T06:00:00Z",
+      "layers": {
+        "wind10m": {
+          "url": "wind10m/018.png",
+          "encoding": "rgba8",
+          "channels": {
+            "u": "R",
+            "v": "G",
+            "mask": "A"
+          },
+          "min": [
+            -21.530776977539062,
+            -20.7686767578125
+          ],
+          "max": [
+            25.125473022460938,
+            23.4500732421875
+          ],
+          "quantization_step": [
+            0.1829656862745098,
+            0.17340686274509803
+          ],
+          "units": "m/s"
+        },
+        "t2m": {
+          "url": "t2m/018.png",
+          "encoding": "grayscale8",
+          "min": 226.6811065673828,
+          "max": 318.4311065673828,
+          "quantization_step": 0.35980392156862745,
+          "units": "K"
+        },
+        "precip": {
+          "url": "precip/018.png",
+          "encoding": "grayscale8",
+          "min": 0.0,
+          "max": 0.263427734375,
+          "quantization_step": 0.0010330499387254902,
+          "units": "m"
+        },
+        "gust": {
+          "url": "gust/018.png",
+          "encoding": "grayscale8",
+          "min": 0.2208957076072693,
+          "max": 38.40839570760727,
+          "quantization_step": 0.1497549019607843,
+          "period_hours": 1,
+          "units": "m/s"
+        },
+        "msl": {
+          "url": "msl/018.png",
+          "encoding": "grayscale8",
+          "min": 93803.6875,
+          "max": 104275.6875,
+          "quantization_step": 41.06666666666667,
+          "units": "Pa"
+        },
+        "tcc": {
+          "url": "tcc/018.png",
+          "encoding": "grayscale8",
+          "min": 0.0,
+          "max": 1.0,
+          "quantization_step": 0.00392156862745098,
+          "units": "0-1"
+        },
+        "rh2m": {
+          "url": "rh2m/018.png",
+          "encoding": "grayscale8",
+          "min": 5.45247247975823,
+          "max": 100.0,
+          "quantization_step": 0.3707746177264383,
+          "units": "%"
+        },
+        "cape": {
+          "url": "cape/018.png",
+          "encoding": "grayscale8",
+          "min": 0.0,
+          "max": 5928.0,
+          "quantization_step": 23.24705882352941,
+          "units": "J/kg"
+        },
+        "snow": {
+          "url": "snow/018.png",
+          "encoding": "grayscale8",
+          "min": 0.0,
+          "max": 0.05100250244140625,
+          "quantization_step": 0.00020000981349571078,
+          "units": "m"
+        },
+        "swh": {
+          "url": "swh/018.png",
+          "encoding": "rgba8",
+          "channels": {
+            "value": "R",
+            "mask": "A"
+          },
+          "min": 0.004407212138175964,
+          "max": 12.785657212138176,
+          "quantization_step": 0.050122549019607845,
+          "units": "m"
+        },
+        "precip_rate": {
+          "url": "precip_rate/018.png",
+          "encoding": "grayscale8",
+          "transform": "sqrt",
+          "min": 0.0,
+          "max": 6.33406999553473,
+          "quantization_step": 0.024839490178567566,
+          "interval_hours": 3,
+          "units": "mm/h"
+        }
+      }
+    },
+    {
+      "step": 21,
+      "valid_time": "2026-12-06T09:00:00Z",
+      "layers": {
+        "wind10m": {
+          "url": "wind10m/021.png",
+          "encoding": "rgba8",
+          "channels": {
+            "u": "R",
+            "v": "G",
+            "mask": "A"
+          },
+          "min": [
+            -25.458251953125,
+            -27.738983154296875
+          ],
+          "max": [
+            28.010498046875,
+            27.323516845703125
+          ],
+          "quantization_step": [
+            0.2096813725490196,
+            0.21593137254901962
+          ],
+          "units": "m/s"
+        },
+        "t2m": {
+          "url": "t2m/021.png",
+          "encoding": "grayscale8",
+          "min": 226.47023010253906,
+          "max": 316.47023010253906,
+          "quantization_step": 0.35294117647058826,
+          "units": "K"
+        },
+        "precip": {
+          "url": "precip/021.png",
+          "encoding": "grayscale8",
+          "min": 0.0,
+          "max": 0.2921142578125,
+          "quantization_step": 0.0011455461090686275,
+          "units": "m"
+        },
+        "gust": {
+          "url": "gust/021.png",
+          "encoding": "grayscale8",
+          "min": 0.21408826112747192,
+          "max": 41.27658826112747,
+          "quantization_step": 0.1610294117647059,
+          "period_hours": 1,
+          "units": "m/s"
+        },
+        "msl": {
+          "url": "msl/021.png",
+          "encoding": "grayscale8",
+          "min": 93919.6875,
+          "max": 104335.6875,
+          "quantization_step": 40.84705882352941,
+          "units": "Pa"
+        },
+        "tcc": {
+          "url": "tcc/021.png",
+          "encoding": "grayscale8",
+          "min": 0.0,
+          "max": 1.0,
+          "quantization_step": 0.00392156862745098,
+          "units": "0-1"
+        },
+        "rh2m": {
+          "url": "rh2m/021.png",
+          "encoding": "grayscale8",
+          "min": 3.951645859306491,
+          "max": 100.0,
+          "quantization_step": 0.37666021231644514,
+          "units": "%"
+        },
+        "cape": {
+          "url": "cape/021.png",
+          "encoding": "grayscale8",
+          "min": 0.0,
+          "max": 6392.0,
+          "quantization_step": 25.066666666666666,
+          "units": "J/kg"
+        },
+        "snow": {
+          "url": "snow/021.png",
+          "encoding": "grayscale8",
+          "min": 0.0,
+          "max": 0.05662250518798828,
+          "quantization_step": 0.00022204903995289523,
+          "units": "m"
+        },
+        "swh": {
+          "url": "swh/021.png",
+          "encoding": "rgba8",
+          "channels": {
+            "value": "R",
+            "mask": "A"
+          },
+          "min": 0.004405047744512558,
+          "max": 12.473155047744513,
+          "quantization_step": 0.04889705882352941,
+          "units": "m"
+        },
+        "precip_rate": {
+          "url": "precip_rate/021.png",
+          "encoding": "grayscale8",
+          "transform": "sqrt",
+          "min": 0.0,
+          "max": 5.382504451151589,
+          "quantization_step": 0.02110786059275133,
+          "interval_hours": 3,
+          "units": "mm/h"
+        }
+      }
+    },
+    {
+      "step": 24,
+      "valid_time": "2026-12-06T12:00:00Z",
+      "layers": {
+        "wind10m": {
+          "url": "wind10m/024.png",
+          "encoding": "rgba8",
+          "channels": {
+            "u": "R",
+            "v": "G",
+            "mask": "A"
+          },
+          "min": [
+            -23.701065063476562,
+            -30.075210571289062
+          ],
+          "max": [
+            29.298934936523438,
+            26.018539428710938
+          ],
+          "quantization_step": [
+            0.20784313725490197,
+            0.21997549019607843
+          ],
+          "units": "m/s"
+        },
+        "t2m": {
+          "url": "t2m/024.png",
+          "encoding": "grayscale8",
+          "min": 226.6125946044922,
+          "max": 314.1125946044922,
+          "quantization_step": 0.3431372549019608,
+          "units": "K"
+        },
+        "precip": {
+          "url": "precip/024.png",
+          "encoding": "grayscale8",
+          "min": 0.0,
+          "max": 0.317138671875,
+          "quantization_step": 0.0012436810661764705,
+          "units": "m"
+        },
+        "gust": {
+          "url": "gust/024.png",
+          "encoding": "grayscale8",
+          "min": 0.23471009731292725,
+          "max": 43.35971009731293,
+          "quantization_step": 0.16911764705882354,
+          "period_hours": 1,
+          "units": "m/s"
+        },
+        "msl": {
+          "url": "msl/024.png",
+          "encoding": "grayscale8",
+          "min": 94055.375,
+          "max": 104331.375,
+          "quantization_step": 40.29803921568627,
+          "units": "Pa"
+        },
+        "tcc": {
+          "url": "tcc/024.png",
+          "encoding": "grayscale8",
+          "min": 0.0,
+          "max": 1.0,
+          "quantization_step": 0.00392156862745098,
+          "units": "0-1"
+        },
+        "rh2m": {
+          "url": "rh2m/024.png",
+          "encoding": "grayscale8",
+          "min": 4.714037969311302,
+          "max": 100.0,
+          "quantization_step": 0.3736704393360341,
+          "units": "%"
+        },
+        "cape": {
+          "url": "cape/024.png",
+          "encoding": "grayscale8",
+          "min": 0.0,
+          "max": 6432.0,
+          "quantization_step": 25.223529411764705,
+          "units": "J/kg"
+        },
+        "snow": {
+          "url": "snow/024.png",
+          "encoding": "grayscale8",
+          "min": 0.0,
+          "max": 0.06430625915527344,
+          "quantization_step": 0.0002521814084520527,
+          "units": "m"
+        },
+        "swh": {
+          "url": "swh/024.png",
+          "encoding": "rgba8",
+          "channels": {
+            "value": "R",
+            "mask": "A"
+          },
+          "min": 0.004403840750455856,
+          "max": 11.895028840750456,
+          "quantization_step": 0.046629901960784315,
+          "units": "m"
+        },
+        "precip_rate": {
+          "url": "precip_rate/024.png",
+          "encoding": "grayscale8",
+          "transform": "sqrt",
+          "min": 0.0,
+          "max": 5.476185421516818,
+          "quantization_step": 0.021475236947124776,
+          "interval_hours": 3,
+          "units": "mm/h"
+        }
+      }
+    },
+    {
+      "step": 27,
+      "valid_time": "2026-12-06T15:00:00Z",
+      "layers": {
+        "wind10m": {
+          "url": "wind10m/027.png",
+          "encoding": "rgba8",
+          "channels": {
+            "u": "R",
+            "v": "G",
+            "mask": "A"
+          },
+          "min": [
+            -27.34197998046875,
+            -28.611724853515625
+          ],
+          "max": [
+            31.03302001953125,
+            27.763275146484375
+          ],
+          "quantization_step": [
+            0.22892156862745097,
+            0.221078431372549
+          ],
+          "units": "m/s"
+        },
+        "t2m": {
+          "url": "t2m/027.png",
+          "encoding": "grayscale8",
+          "min": 227.1560821533203,
+          "max": 313.6560821533203,
+          "quantization_step": 0.3392156862745098,
+          "units": "K"
+        },
+        "precip": {
+          "url": "precip/027.png",
+          "encoding": "grayscale8",
+          "min": 0.0,
+          "max": 0.3389892578125,
+          "quantization_step": 0.0013293696384803922,
+          "units": "m"
+        },
+        "gust": {
+          "url": "gust/027.png",
+          "encoding": "grayscale8",
+          "min": 0.1679108738899231,
+          "max": 45.16791087388992,
+          "quantization_step": 0.17647058823529413,
+          "period_hours": 1,
+          "units": "m/s"
+        },
+        "msl": {
+          "url": "msl/027.png",
+          "encoding": "grayscale8",
+          "min": 94215.125,
+          "max": 104423.125,
+          "quantization_step": 40.03137254901961,
+          "units": "Pa"
+        },
+        "tcc": {
+          "url": "tcc/027.png",
+          "encoding": "grayscale8",
+          "min": 0.0,
+          "max": 1.0,
+          "quantization_step": 0.00392156862745098,
+          "units": "0-1"
+        },
+        "rh2m": {
+          "url": "rh2m/027.png",
+          "encoding": "grayscale8",
+          "min": 3.6971663820125658,
+          "max": 100.0,
+          "quantization_step": 0.3776581710509311,
+          "units": "%"
+        },
+        "cape": {
+          "url": "cape/027.png",
+          "encoding": "grayscale8",
+          "min": 0.0,
+          "max": 6400.0,
+          "quantization_step": 25.098039215686274,
+          "units": "J/kg"
+        },
+        "snow": {
+          "url": "snow/027.png",
+          "encoding": "grayscale8",
+          "min": 0.0,
+          "max": 0.07054328918457031,
+          "quantization_step": 0.000276640349743413,
+          "units": "m"
+        },
+        "swh": {
+          "url": "swh/027.png",
+          "encoding": "rgba8",
+          "channels": {
+            "value": "R",
+            "mask": "A"
+          },
+          "min": 0.004403967410326004,
+          "max": 11.551278967410326,
+          "quantization_step": 0.04528186274509804,
+          "units": "m"
+        },
+        "precip_rate": {
+          "url": "precip_rate/027.png",
+          "encoding": "grayscale8",
+          "transform": "sqrt",
+          "min": 0.0,
+          "max": 5.867182298599559,
+          "quantization_step": 0.023008558033723762,
+          "interval_hours": 3,
+          "units": "mm/h"
+        }
+      }
+    },
+    {
+      "step": 30,
+      "valid_time": "2026-12-06T18:00:00Z",
+      "layers": {
+        "wind10m": {
+          "url": "wind10m/030.png",
+          "encoding": "rgba8",
+          "channels": {
+            "u": "R",
+            "v": "G",
+            "mask": "A"
+          },
+          "min": [
+            -23.689987182617188,
+            -28.038742065429688
+          ],
+          "max": [
+            29.841262817382812,
+            25.680007934570312
+          ],
+          "quantization_step": [
+            0.2099264705882353,
+            0.21066176470588235
+          ],
+          "units": "m/s"
+        },
+        "t2m": {
+          "url": "t2m/030.png",
+          "encoding": "grayscale8",
+          "min": 227.01229858398438,
+          "max": 313.2622985839844,
+          "quantization_step": 0.3382352941176471,
+          "units": "K"
+        },
+        "precip": {
+          "url": "precip/030.png",
+          "encoding": "grayscale8",
+          "min": 0.0,
+          "max": 0.3427734375,
+          "quantization_step": 0.0013442095588235294,
+          "units": "m"
+        },
+        "gust": {
+          "url": "gust/030.png",
+          "encoding": "grayscale8",
+          "min": 0.17775064706802368,
+          "max": 46.740250647068024,
+          "quantization_step": 0.18259803921568626,
+          "period_hours": 1,
+          "units": "m/s"
+        },
+        "msl": {
+          "url": "msl/030.png",
+          "encoding": "grayscale8",
+          "min": 94342.4375,
+          "max": 104474.4375,
+          "quantization_step": 39.733333333333334,
+          "units": "Pa"
+        },
+        "tcc": {
+          "url": "tcc/030.png",
+          "encoding": "grayscale8",
+          "min": 0.0,
+          "max": 1.0,
+          "quantization_step": 0.00392156862745098,
+          "units": "0-1"
+        },
+        "rh2m": {
+          "url": "rh2m/030.png",
+          "encoding": "grayscale8",
+          "min": 3.216751168731085,
+          "max": 100.0,
+          "quantization_step": 0.37954215227948596,
+          "units": "%"
+        },
+        "cape": {
+          "url": "cape/030.png",
+          "encoding": "grayscale8",
+          "min": 0.0,
+          "max": 6552.0,
+          "quantization_step": 25.694117647058825,
+          "units": "J/kg"
+        },
+        "snow": {
+          "url": "snow/030.png",
+          "encoding": "grayscale8",
+          "min": 0.0,
+          "max": 0.07575035095214844,
+          "quantization_step": 0.0002970601998123468,
+          "units": "m"
+        },
+        "swh": {
+          "url": "swh/030.png",
+          "encoding": "rgba8",
+          "channels": {
+            "value": "R",
+            "mask": "A"
+          },
+          "min": 0.004404645413160324,
+          "max": 11.25440464541316,
+          "quantization_step": 0.04411764705882353,
+          "units": "m"
+        },
+        "precip_rate": {
+          "url": "precip_rate/030.png",
+          "encoding": "grayscale8",
+          "transform": "sqrt",
+          "min": 0.0,
+          "max": 5.36357191112726,
+          "quantization_step": 0.021033615337753962,
+          "interval_hours": 3,
+          "units": "mm/h"
+        }
+      }
+    },
+    {
+      "step": 33,
+      "valid_time": "2026-12-06T21:00:00Z",
+      "layers": {
+        "wind10m": {
+          "url": "wind10m/033.png",
+          "encoding": "rgba8",
+          "channels": {
+            "u": "R",
+            "v": "G",
+            "mask": "A"
+          },
+          "min": [
+            -23.904541015625,
+            -25.650802612304688
+          ],
+          "max": [
+            36.532958984375,
+            26.192947387695312
+          ],
+          "quantization_step": [
+            0.23700980392156862,
+            0.20330882352941176
+          ],
+          "units": "m/s"
+        },
+        "t2m": {
+          "url": "t2m/033.png",
+          "encoding": "grayscale8",
+          "min": 226.77915954589844,
+          "max": 311.52915954589844,
+          "quantization_step": 0.3323529411764706,
+          "units": "K"
+        },
+        "precip": {
+          "url": "precip/033.png",
+          "encoding": "grayscale8",
+          "min": 0.0,
+          "max": 0.3466796875,
+          "quantization_step": 0.0013595281862745097,
+          "units": "m"
+        },
+        "gust": {
+          "url": "gust/033.png",
+          "encoding": "grayscale8",
+          "min": 0.18041342496871948,
+          "max": 49.80541342496872,
+          "quantization_step": 0.1946078431372549,
+          "period_hours": 1,
+          "units": "m/s"
+        },
+        "msl": {
+          "url": "msl/033.png",
+          "encoding": "grayscale8",
+          "min": 94444.8125,
+          "max": 104416.8125,
+          "quantization_step": 39.10588235294118,
+          "units": "Pa"
+        },
+        "tcc": {
+          "url": "tcc/033.png",
+          "encoding": "grayscale8",
+          "min": 0.0,
+          "max": 1.0,
+          "quantization_step": 0.00392156862745098,
+          "units": "0-1"
+        },
+        "rh2m": {
+          "url": "rh2m/033.png",
+          "encoding": "grayscale8",
+          "min": 3.1541220708894557,
+          "max": 100.0,
+          "quantization_step": 0.3797877565847472,
+          "units": "%"
+        },
+        "cape": {
+          "url": "cape/033.png",
+          "encoding": "grayscale8",
+          "min": 0.0,
+          "max": 6704.0,
+          "quantization_step": 26.29019607843137,
+          "units": "J/kg"
+        },
+        "snow": {
+          "url": "snow/033.png",
+          "encoding": "grayscale8",
+          "min": 0.0,
+          "max": 0.07879066467285156,
+          "quantization_step": 0.00030898299871706496,
+          "units": "m"
+        },
+        "swh": {
+          "url": "swh/033.png",
+          "encoding": "rgba8",
+          "channels": {
+            "value": "R",
+            "mask": "A"
+          },
+          "min": 0.0044038668274879456,
+          "max": 11.035653866827488,
+          "quantization_step": 0.043259803921568626,
+          "units": "m"
+        },
+        "precip_rate": {
+          "url": "precip_rate/033.png",
+          "encoding": "grayscale8",
+          "transform": "sqrt",
+          "min": 0.0,
+          "max": 5.158616881005993,
+          "quantization_step": 0.02022987012159213,
+          "interval_hours": 3,
+          "units": "mm/h"
+        }
+      }
+    },
+    {
+      "step": 36,
+      "valid_time": "2026-12-07T00:00:00Z",
+      "layers": {
+        "wind10m": {
+          "url": "wind10m/036.png",
+          "encoding": "rgba8",
+          "channels": {
+            "u": "R",
+            "v": "G",
+            "mask": "A"
+          },
+          "min": [
+            -22.897750854492188,
+            -24.003524780273438
+          ],
+          "max": [
+            29.477249145507812,
+            24.090225219726562
+          ],
+          "quantization_step": [
+            0.2053921568627451,
+            0.18860294117647058
+          ],
+          "units": "m/s"
+        },
+        "t2m": {
+          "url": "t2m/036.png",
+          "encoding": "grayscale8",
+          "min": 226.60809326171875,
+          "max": 314.85809326171875,
+          "quantization_step": 0.346078431372549,
+          "units": "K"
+        },
+        "precip": {
+          "url": "precip/036.png",
+          "encoding": "grayscale8",
+          "min": 0.0,
+          "max": 0.3482666015625,
+          "quantization_step": 0.0013657513786764705,
+          "units": "m"
+        },
+        "gust": {
+          "url": "gust/036.png",
+          "encoding": "grayscale8",
+          "min": 0.16926264762878418,
+          "max": 44.731762647628784,
+          "quantization_step": 0.1747549019607843,
+          "period_hours": 1,
+          "units": "m/s"
+        },
+        "msl": {
+          "url": "msl/036.png",
+          "encoding": "grayscale8",
+          "min": 94582.6875,
+          "max": 104386.6875,
+          "quantization_step": 38.44705882352941,
+          "units": "Pa"
+        },
+        "tcc": {
+          "url": "tcc/036.png",
+          "encoding": "grayscale8",
+          "min": 0.0,
+          "max": 1.0,
+          "quantization_step": 0.00392156862745098,
+          "units": "0-1"
+        },
+        "rh2m": {
+          "url": "rh2m/036.png",
+          "encoding": "grayscale8",
+          "min": 5.651881182310829,
+          "max": 100.0,
+          "quantization_step": 0.3699926228144673,
+          "units": "%"
+        },
+        "cape": {
+          "url": "cape/036.png",
+          "encoding": "grayscale8",
+          "min": 0.0,
+          "max": 6136.0,
+          "quantization_step": 24.062745098039215,
+          "units": "J/kg"
+        },
+        "snow": {
+          "url": "snow/036.png",
+          "encoding": "grayscale8",
+          "min": 0.0,
+          "max": 0.08184432983398438,
+          "quantization_step": 0.00032095815621170344,
+          "units": "m"
+        },
+        "swh": {
+          "url": "swh/036.png",
+          "encoding": "rgba8",
+          "channels": {
+            "value": "R",
+            "mask": "A"
+          },
+          "min": 0.004404798150062561,
+          "max": 10.973154798150063,
+          "quantization_step": 0.04301470588235294,
+          "units": "m"
+        },
+        "precip_rate": {
+          "url": "precip_rate/036.png",
+          "encoding": "grayscale8",
+          "transform": "sqrt",
+          "min": 0.0,
+          "max": 5.416416260237637,
+          "quantization_step": 0.02124084807936328,
+          "interval_hours": 3,
+          "units": "mm/h"
+        }
+      }
+    },
+    {
+      "step": 39,
+      "valid_time": "2026-12-07T03:00:00Z",
+      "layers": {
+        "wind10m": {
+          "url": "wind10m/039.png",
+          "encoding": "rgba8",
+          "channels": {
+            "u": "R",
+            "v": "G",
+            "mask": "A"
+          },
+          "min": [
+            -27.367294311523438,
+            -28.206939697265625
+          ],
+          "max": [
+            34.94520568847656,
+            25.855560302734375
+          ],
+          "quantization_step": [
+            0.2443627450980392,
+            0.21200980392156862
+          ],
+          "units": "m/s"
+        },
+        "t2m": {
+          "url": "t2m/039.png",
+          "encoding": "grayscale8",
+          "min": 226.43324279785156,
+          "max": 318.18324279785156,
+          "quantization_step": 0.35980392156862745,
+          "units": "K"
+        },
+        "precip": {
+          "url": "precip/039.png",
+          "encoding": "grayscale8",
+          "min": 0.0,
+          "max": 0.349365234375,
+          "quantization_step": 0.0013700597426470587,
+          "units": "m"
+        },
+        "gust": {
+          "url": "gust/039.png",
+          "encoding": "grayscale8",
+          "min": 0.198755145072937,
+          "max": 54.69875514507294,
+          "quantization_step": 0.21372549019607842,
+          "period_hours": 1,
+          "units": "m/s"
+        },
+        "msl": {
+          "url": "msl/039.png",
+          "encoding": "grayscale8",
+          "min": 94809.6875,
+          "max": 104673.6875,
+          "quantization_step": 38.68235294117647,
+          "units": "Pa"
+        },
+        "tcc": {
+          "url": "tcc/039.png",
+          "encoding": "grayscale8",
+          "min": 0.0,
+          "max": 1.0,
+          "quantization_step": 0.00392156862745098,
+          "units": "0-1"
+        },
+        "rh2m": {
+          "url": "rh2m/039.png",
+          "encoding": "grayscale8",
+          "min": 4.057446084670954,
+          "max": 100.0,
+          "quantization_step": 0.3762453094718786,
+          "units": "%"
+        },
+        "cape": {
+          "url": "cape/039.png",
+          "encoding": "grayscale8",
+          "min": 0.0,
+          "max": 6720.0,
+          "quantization_step": 26.352941176470587,
+          "units": "J/kg"
+        },
+        "snow": {
+          "url": "snow/039.png",
+          "encoding": "grayscale8",
+          "min": 0.0,
+          "max": 0.08584213256835938,
+          "quantization_step": 0.0003366358139935662,
+          "units": "m"
+        },
+        "swh": {
+          "url": "swh/039.png",
+          "encoding": "rgba8",
+          "channels": {
+            "value": "R",
+            "mask": "A"
+          },
+          "min": 0.004404883831739426,
+          "max": 10.80127988383174,
+          "quantization_step": 0.042340686274509806,
+          "units": "m"
+        },
+        "precip_rate": {
+          "url": "precip_rate/039.png",
+          "encoding": "grayscale8",
+          "transform": "sqrt",
+          "min": 0.0,
+          "max": 6.174676315740499,
+          "quantization_step": 0.024214416924472546,
+          "interval_hours": 3,
+          "units": "mm/h"
+        }
+      }
+    },
+    {
+      "step": 42,
+      "valid_time": "2026-12-07T06:00:00Z",
+      "layers": {
+        "wind10m": {
+          "url": "wind10m/042.png",
+          "encoding": "rgba8",
+          "channels": {
+            "u": "R",
+            "v": "G",
+            "mask": "A"
+          },
+          "min": [
+            -30.21551513671875,
+            -42.09178161621094
+          ],
+          "max": [
+            27.97198486328125,
+            26.720718383789062
+          ],
+          "quantization_step": [
+            0.22818627450980392,
+            0.2698529411764706
+          ],
+          "units": "m/s"
+        },
+        "t2m": {
+          "url": "t2m/042.png",
+          "encoding": "grayscale8",
+          "min": 227.6459197998047,
+          "max": 319.1459197998047,
+          "quantization_step": 0.3588235294117647,
+          "units": "K"
+        },
+        "precip": {
+          "url": "precip/042.png",
+          "encoding": "grayscale8",
+          "min": 0.0,
+          "max": 0.354736328125,
+          "quantization_step": 0.001391122855392157,
+          "units": "m"
+        },
+        "gust": {
+          "url": "gust/042.png",
+          "encoding": "grayscale8",
+          "min": 0.14992135763168335,
+          "max": 56.08742135763168,
+          "quantization_step": 0.2193627450980392,
+          "period_hours": 1,
+          "units": "m/s"
+        },
+        "msl": {
+          "url": "msl/042.png",
+          "encoding": "grayscale8",
+          "min": 94540.625,
+          "max": 104468.625,
+          "quantization_step": 38.93333333333333,
+          "units": "Pa"
+        },
+        "tcc": {
+          "url": "tcc/042.png",
+          "encoding": "grayscale8",
+          "min": 0.0,
+          "max": 1.0,
+          "quantization_step": 0.00392156862745098,
+          "units": "0-1"
+        },
+        "rh2m": {
+          "url": "rh2m/042.png",
+          "encoding": "grayscale8",
+          "min": 3.3358721116500565,
+          "max": 100.0,
+          "quantization_step": 0.3790750113268625,
+          "units": "%"
+        },
+        "cape": {
+          "url": "cape/042.png",
+          "encoding": "grayscale8",
+          "min": 0.0,
+          "max": 6872.0,
+          "quantization_step": 26.949019607843137,
+          "units": "J/kg"
+        },
+        "snow": {
+          "url": "snow/042.png",
+          "encoding": "grayscale8",
+          "min": 0.0,
+          "max": 0.09145164489746094,
+          "quantization_step": 0.00035863390155867035,
+          "units": "m"
+        },
+        "swh": {
+          "url": "swh/042.png",
+          "encoding": "rgba8",
+          "channels": {
+            "value": "R",
+            "mask": "A"
+          },
+          "min": 0.00440601259469986,
+          "max": 10.7387810125947,
+          "quantization_step": 0.04209558823529412,
+          "units": "m"
+        },
+        "precip_rate": {
+          "url": "precip_rate/042.png",
+          "encoding": "grayscale8",
+          "transform": "sqrt",
+          "min": 0.0,
+          "max": 6.118406314828506,
+          "quantization_step": 0.023993750254229434,
+          "interval_hours": 3,
+          "units": "mm/h"
+        }
+      }
+    },
+    {
+      "step": 45,
+      "valid_time": "2026-12-07T09:00:00Z",
+      "layers": {
+        "wind10m": {
+          "url": "wind10m/045.png",
+          "encoding": "rgba8",
+          "channels": {
+            "u": "R",
+            "v": "G",
+            "mask": "A"
+          },
+          "min": [
+            -31.23980712890625,
+            -30.735260009765625
+          ],
+          "max": [
+            30.16644287109375,
+            31.920989990234375
+          ],
+          "quantization_step": [
+            0.24080882352941177,
+            0.24571078431372548
+          ],
+          "units": "m/s"
+        },
+        "t2m": {
+          "url": "t2m/045.png",
+          "encoding": "grayscale8",
+          "min": 227.65367126464844,
+          "max": 317.15367126464844,
+          "quantization_step": 0.3509803921568627,
+          "units": "K"
+        },
+        "precip": {
+          "url": "precip/045.png",
+          "encoding": "grayscale8",
+          "min": 0.0,
+          "max": 0.4041748046875,
+          "quantization_step": 0.0015849992340686275,
+          "units": "m"
+        },
+        "gust": {
+          "url": "gust/045.png",
+          "encoding": "grayscale8",
+          "min": 0.16944998502731323,
+          "max": 62.60694998502731,
+          "quantization_step": 0.24485294117647058,
+          "period_hours": 1,
+          "units": "m/s"
+        },
+        "msl": {
+          "url": "msl/045.png",
+          "encoding": "grayscale8",
+          "min": 94241.25,
+          "max": 104193.25,
+          "quantization_step": 39.02745098039216,
+          "units": "Pa"
+        },
+        "tcc": {
+          "url": "tcc/045.png",
+          "encoding": "grayscale8",
+          "min": 0.0,
+          "max": 1.0,
+          "quantization_step": 0.00392156862745098,
+          "units": "0-1"
+        },
+        "rh2m": {
+          "url": "rh2m/045.png",
+          "encoding": "grayscale8",
+          "min": 2.8020573484537024,
+          "max": 100.0,
+          "quantization_step": 0.38116840255508355,
+          "units": "%"
+        },
+        "cape": {
+          "url": "cape/045.png",
+          "encoding": "grayscale8",
+          "min": 0.0,
+          "max": 6520.0,
+          "quantization_step": 25.568627450980394,
+          "units": "J/kg"
+        },
+        "snow": {
+          "url": "snow/045.png",
+          "encoding": "grayscale8",
+          "min": 0.0,
+          "max": 0.09755325317382812,
+          "quantization_step": 0.00038256177715226714,
+          "units": "m"
+        },
+        "swh": {
+          "url": "swh/045.png",
+          "encoding": "rgba8",
+          "channels": {
+            "value": "R",
+            "mask": "A"
+          },
+          "min": 0.0044104233384132385,
+          "max": 10.754410423338413,
+          "quantization_step": 0.04215686274509804,
+          "units": "m"
+        },
+        "precip_rate": {
+          "url": "precip_rate/045.png",
+          "encoding": "grayscale8",
+          "transform": "sqrt",
+          "min": 0.0,
+          "max": 6.426543062110972,
+          "quantization_step": 0.025202129655337146,
+          "interval_hours": 3,
+          "units": "mm/h"
+        }
+      }
+    },
+    {
+      "step": 48,
+      "valid_time": "2026-12-07T12:00:00Z",
+      "layers": {
+        "wind10m": {
+          "url": "wind10m/048.png",
+          "encoding": "rgba8",
+          "channels": {
+            "u": "R",
+            "v": "G",
+            "mask": "A"
+          },
+          "min": [
+            -32.352813720703125,
+            -34.45719909667969
+          ],
+          "max": [
+            38.709686279296875,
+            34.60530090332031
+          ],
+          "quantization_step": [
+            0.2786764705882353,
+            0.2708333333333333
+          ],
+          "units": "m/s"
+        },
+        "t2m": {
+          "url": "t2m/048.png",
+          "encoding": "grayscale8",
+          "min": 227.26873779296875,
+          "max": 316.76873779296875,
+          "quantization_step": 0.3509803921568627,
+          "units": "K"
+        },
+        "precip": {
+          "url": "precip/048.png",
+          "encoding": "grayscale8",
+          "min": 0.0,
+          "max": 0.423095703125,
+          "quantization_step": 0.0016591988357843137,
+          "units": "m"
+        },
+        "gust": {
+          "url": "gust/048.png",
+          "encoding": "grayscale8",
+          "min": 0.18152451515197754,
+          "max": 63.86902451515198,
+          "quantization_step": 0.24975490196078431,
+          "period_hours": 1,
+          "units": "m/s"
+        },
+        "msl": {
+          "url": "msl/048.png",
+          "encoding": "grayscale8",
+          "min": 93937.1875,
+          "max": 104145.1875,
+          "quantization_step": 40.03137254901961,
+          "units": "Pa"
+        },
+        "tcc": {
+          "url": "tcc/048.png",
+          "encoding": "grayscale8",
+          "min": 0.0,
+          "max": 1.0,
+          "quantization_step": 0.00392156862745098,
+          "units": "0-1"
+        },
+        "rh2m": {
+          "url": "rh2m/048.png",
+          "encoding": "grayscale8",
+          "min": 3.3460117442397026,
+          "max": 100.0,
+          "quantization_step": 0.3790352480618051,
+          "units": "%"
+        },
+        "cape": {
+          "url": "cape/048.png",
+          "encoding": "grayscale8",
+          "min": 0.0,
+          "max": 7480.0,
+          "quantization_step": 29.333333333333332,
+          "units": "J/kg"
+        },
+        "snow": {
+          "url": "snow/048.png",
+          "encoding": "grayscale8",
+          "min": 0.0,
+          "max": 0.10589027404785156,
+          "quantization_step": 0.00041525597665824143,
+          "units": "m"
+        },
+        "swh": {
+          "url": "swh/048.png",
+          "encoding": "rgba8",
+          "channels": {
+            "value": "R",
+            "mask": "A"
+          },
+          "min": 0.0044114552438259125,
+          "max": 11.066911455243826,
+          "quantization_step": 0.04338235294117647,
+          "units": "m"
+        },
+        "precip_rate": {
+          "url": "precip_rate/048.png",
+          "encoding": "grayscale8",
+          "transform": "sqrt",
+          "min": 0.0,
+          "max": 6.558158285995137,
+          "quantization_step": 0.02571826778821622,
+          "interval_hours": 3,
+          "units": "mm/h"
+        }
+      }
+    },
+    {
+      "step": 51,
+      "valid_time": "2026-12-07T15:00:00Z",
+      "layers": {
+        "wind10m": {
+          "url": "wind10m/051.png",
+          "encoding": "rgba8",
+          "channels": {
+            "u": "R",
+            "v": "G",
+            "mask": "A"
+          },
+          "min": [
+            -30.586822509765625,
+            -34.16114807128906
+          ],
+          "max": [
+            32.725677490234375,
+            27.245101928710938
+          ],
+          "quantization_step": [
+            0.2482843137254902,
+            0.24080882352941177
+          ],
+          "units": "m/s"
+        },
+        "t2m": {
+          "url": "t2m/051.png",
+          "encoding": "grayscale8",
+          "min": 227.18038940429688,
+          "max": 314.9303894042969,
+          "quantization_step": 0.34411764705882353,
+          "units": "K"
+        },
+        "precip": {
+          "url": "precip/051.png",
+          "encoding": "grayscale8",
+          "min": 0.0,
+          "max": 0.4368896484375,
+          "quantization_step": 0.0017132927389705882,
+          "units": "m"
+        },
+        "gust": {
+          "url": "gust/051.png",
+          "encoding": "grayscale8",
+          "min": 0.17760694026947021,
+          "max": 61.80260694026947,
+          "quantization_step": 0.24166666666666667,
+          "period_hours": 1,
+          "units": "m/s"
+        },
+        "msl": {
+          "url": "msl/051.png",
+          "encoding": "grayscale8",
+          "min": 93703.6875,
+          "max": 104279.6875,
+          "quantization_step": 41.47450980392157,
+          "units": "Pa"
+        },
+        "tcc": {
+          "url": "tcc/051.png",
+          "encoding": "grayscale8",
+          "min": 0.0,
+          "max": 1.0,
+          "quantization_step": 0.00392156862745098,
+          "units": "0-1"
+        },
+        "rh2m": {
+          "url": "rh2m/051.png",
+          "encoding": "grayscale8",
+          "min": 2.8460563910428354,
+          "max": 100.0,
+          "quantization_step": 0.3809958572900281,
+          "units": "%"
+        },
+        "cape": {
+          "url": "cape/051.png",
+          "encoding": "grayscale8",
+          "min": 0.0,
+          "max": 7328.0,
+          "quantization_step": 28.737254901960785,
+          "units": "J/kg"
+        },
+        "snow": {
+          "url": "snow/051.png",
+          "encoding": "grayscale8",
+          "min": 0.0,
+          "max": 0.11799049377441406,
+          "quantization_step": 0.0004627078187231924,
+          "units": "m"
+        },
+        "swh": {
+          "url": "swh/051.png",
+          "encoding": "rgba8",
+          "channels": {
+            "value": "R",
+            "mask": "A"
+          },
+          "min": 0.00440819188952446,
+          "max": 11.504408191889524,
+          "quantization_step": 0.045098039215686274,
+          "units": "m"
+        },
+        "precip_rate": {
+          "url": "precip_rate/051.png",
+          "encoding": "grayscale8",
+          "transform": "sqrt",
+          "min": 0.0,
+          "max": 6.641390887206283,
+          "quantization_step": 0.026044670145906994,
+          "interval_hours": 3,
+          "units": "mm/h"
+        }
+      }
+    },
+    {
+      "step": 54,
+      "valid_time": "2026-12-07T18:00:00Z",
+      "layers": {
+        "wind10m": {
+          "url": "wind10m/054.png",
+          "encoding": "rgba8",
+          "channels": {
+            "u": "R",
+            "v": "G",
+            "mask": "A"
+          },
+          "min": [
+            -39.82611083984375,
+            -26.81597900390625
+          ],
+          "max": [
+            28.42388916015625,
+            36.96527099609375
+          ],
+          "quantization_step": [
+            0.2676470588235294,
+            0.25012254901960784
+          ],
+          "units": "m/s"
+        },
+        "t2m": {
+          "url": "t2m/054.png",
+          "encoding": "grayscale8",
+          "min": 227.0622100830078,
+          "max": 314.5622100830078,
+          "quantization_step": 0.3431372549019608,
+          "units": "K"
+        },
+        "precip": {
+          "url": "precip/054.png",
+          "encoding": "grayscale8",
+          "min": 0.0,
+          "max": 0.4462890625,
+          "quantization_step": 0.0017501531862745099,
+          "units": "m"
+        },
+        "gust": {
+          "url": "gust/054.png",
+          "encoding": "grayscale8",
+          "min": 0.20059794187545776,
+          "max": 62.13809794187546,
+          "quantization_step": 0.2428921568627451,
+          "period_hours": 1,
+          "units": "m/s"
+        },
+        "msl": {
+          "url": "msl/054.png",
+          "encoding": "grayscale8",
+          "min": 93508.4375,
+          "max": 104324.4375,
+          "quantization_step": 42.4156862745098,
+          "units": "Pa"
+        },
+        "tcc": {
+          "url": "tcc/054.png",
+          "encoding": "grayscale8",
+          "min": 0.0,
+          "max": 1.0,
+          "quantization_step": 0.00392156862745098,
+          "units": "0-1"
+        },
+        "rh2m": {
+          "url": "rh2m/054.png",
+          "encoding": "grayscale8",
+          "min": 2.2743228468543952,
+          "max": 100.0,
+          "quantization_step": 0.3832379496201789,
+          "units": "%"
+        },
+        "cape": {
+          "url": "cape/054.png",
+          "encoding": "grayscale8",
+          "min": 0.0,
+          "max": 6848.0,
+          "quantization_step": 26.854901960784314,
+          "units": "J/kg"
+        },
+        "snow": {
+          "url": "snow/054.png",
+          "encoding": "grayscale8",
+          "min": 0.0,
+          "max": 0.12461662292480469,
+          "quantization_step": 0.0004886926389208026,
+          "units": "m"
+        },
+        "swh": {
+          "url": "swh/054.png",
+          "encoding": "rgba8",
+          "channels": {
+            "value": "R",
+            "mask": "A"
+          },
+          "min": 0.004409655928611755,
+          "max": 10.957534655928612,
+          "quantization_step": 0.04295343137254902,
+          "units": "m"
+        },
+        "precip_rate": {
+          "url": "precip_rate/054.png",
+          "encoding": "grayscale8",
+          "transform": "sqrt",
+          "min": 0.0,
+          "max": 5.898308152555273,
+          "quantization_step": 0.02313062020609911,
+          "interval_hours": 3,
+          "units": "mm/h"
+        }
+      }
+    },
+    {
+      "step": 57,
+      "valid_time": "2026-12-07T21:00:00Z",
+      "layers": {
+        "wind10m": {
+          "url": "wind10m/057.png",
+          "encoding": "rgba8",
+          "channels": {
+            "u": "R",
+            "v": "G",
+            "mask": "A"
+          },
+          "min": [
+            -31.779388427734375,
+            -31.570648193359375
+          ],
+          "max": [
+            29.095611572265625,
+            33.741851806640625
+          ],
+          "quantization_step": [
+            0.23872549019607844,
+            0.25612745098039214
+          ],
+          "units": "m/s"
+        },
+        "t2m": {
+          "url": "t2m/057.png",
+          "encoding": "grayscale8",
+          "min": 227.1100311279297,
+          "max": 311.1100311279297,
+          "quantization_step": 0.32941176470588235,
+          "units": "K"
+        },
+        "precip": {
+          "url": "precip/057.png",
+          "encoding": "grayscale8",
+          "min": 0.0,
+          "max": 0.458740234375,
+          "quantization_step": 0.0017989813112745097,
+          "units": "m"
+        },
+        "gust": {
+          "url": "gust/057.png",
+          "encoding": "grayscale8",
+          "min": 0.146137535572052,
+          "max": 64.39613753557205,
+          "quantization_step": 0.2519607843137255,
+          "period_hours": 1,
+          "units": "m/s"
+        },
+        "msl": {
+          "url": "msl/057.png",
+          "encoding": "grayscale8",
+          "min": 93506.9375,
+          "max": 104274.9375,
+          "quantization_step": 42.227450980392156,
+          "units": "Pa"
+        },
+        "tcc": {
+          "url": "tcc/057.png",
+          "encoding": "grayscale8",
+          "min": 0.0,
+          "max": 1.0,
+          "quantization_step": 0.00392156862745098,
+          "units": "0-1"
+        },
+        "rh2m": {
+          "url": "rh2m/057.png",
+          "encoding": "grayscale8",
+          "min": 2.317024864008285,
+          "max": 100.0,
+          "quantization_step": 0.38307049072937926,
+          "units": "%"
+        },
+        "cape": {
+          "url": "cape/057.png",
+          "encoding": "grayscale8",
+          "min": 0.0,
+          "max": 7048.0,
+          "quantization_step": 27.63921568627451,
+          "units": "J/kg"
+        },
+        "snow": {
+          "url": "snow/057.png",
+          "encoding": "grayscale8",
+          "min": 0.0,
+          "max": 0.1251220703125,
+          "quantization_step": 0.0004906747855392157,
+          "units": "m"
+        },
+        "swh": {
+          "url": "swh/057.png",
+          "encoding": "rgba8",
+          "channels": {
+            "value": "R",
+            "mask": "A"
+          },
+          "min": 0.004410143941640854,
+          "max": 11.37941014394164,
+          "quantization_step": 0.0446078431372549,
+          "units": "m"
+        },
+        "precip_rate": {
+          "url": "precip_rate/057.png",
+          "encoding": "grayscale8",
+          "transform": "sqrt",
+          "min": 0.0,
+          "max": 6.604528118394732,
+          "quantization_step": 0.02590011026821464,
+          "interval_hours": 3,
+          "units": "mm/h"
+        }
+      }
+    },
+    {
+      "step": 60,
+      "valid_time": "2026-12-08T00:00:00Z",
+      "layers": {
+        "wind10m": {
+          "url": "wind10m/060.png",
+          "encoding": "rgba8",
+          "channels": {
+            "u": "R",
+            "v": "G",
+            "mask": "A"
+          },
+          "min": [
+            -37.50628662109375,
+            -39.62968444824219
+          ],
+          "max": [
+            26.86871337890625,
+            38.12031555175781
+          ],
+          "quantization_step": [
+            0.25245098039215685,
+            0.30490196078431375
+          ],
+          "units": "m/s"
+        },
+        "t2m": {
+          "url": "t2m/060.png",
+          "encoding": "grayscale8",
+          "min": 227.67234802246094,
+          "max": 313.92234802246094,
+          "quantization_step": 0.3382352941176471,
+          "units": "K"
+        },
+        "precip": {
+          "url": "precip/060.png",
+          "encoding": "grayscale8",
+          "min": 0.0,
+          "max": 0.4818115234375,
+          "quantization_step": 0.0018894569546568628,
+          "units": "m"
+        },
+        "gust": {
+          "url": "gust/060.png",
+          "encoding": "grayscale8",
+          "min": 0.19739586114883423,
+          "max": 71.57239586114883,
+          "quantization_step": 0.27990196078431373,
+          "period_hours": 1,
+          "units": "m/s"
+        },
+        "msl": {
+          "url": "msl/060.png",
+          "encoding": "grayscale8",
+          "min": 93526.375,
+          "max": 104414.375,
+          "quantization_step": 42.69803921568627,
+          "units": "Pa"
+        },
+        "tcc": {
+          "url": "tcc/060.png",
+          "encoding": "grayscale8",
+          "min": 0.0,
+          "max": 1.0,
+          "quantization_step": 0.00392156862745098,
+          "units": "0-1"
+        },
+        "rh2m": {
+          "url": "rh2m/060.png",
+          "encoding": "grayscale8",
+          "min": 4.932522093918713,
+          "max": 100.0,
+          "quantization_step": 0.37281363884737756,
+          "units": "%"
+        },
+        "cape": {
+          "url": "cape/060.png",
+          "encoding": "grayscale8",
+          "min": 0.0,
+          "max": 6704.0,
+          "quantization_step": 26.29019607843137,
+          "units": "J/kg"
+        },
+        "snow": {
+          "url": "snow/060.png",
+          "encoding": "grayscale8",
+          "min": 0.0,
+          "max": 0.1254425048828125,
+          "quantization_step": 0.000491931391697304,
+          "units": "m"
+        },
+        "swh": {
+          "url": "swh/060.png",
+          "encoding": "rgba8",
+          "channels": {
+            "value": "R",
+            "mask": "A"
+          },
+          "min": 0.004410888999700546,
+          "max": 11.5044108889997,
+          "quantization_step": 0.045098039215686274,
+          "units": "m"
+        },
+        "precip_rate": {
+          "url": "precip_rate/060.png",
+          "encoding": "grayscale8",
+          "transform": "sqrt",
+          "min": 0.0,
+          "max": 6.861373807105494,
+          "quantization_step": 0.0269073482631588,
+          "interval_hours": 3,
+          "units": "mm/h"
+        }
+      }
+    },
+    {
+      "step": 63,
+      "valid_time": "2026-12-08T03:00:00Z",
+      "layers": {
+        "wind10m": {
+          "url": "wind10m/063.png",
+          "encoding": "rgba8",
+          "channels": {
+            "u": "R",
+            "v": "G",
+            "mask": "A"
+          },
+          "min": [
+            -35.040069580078125,
+            -38.636077880859375
+          ],
+          "max": [
+            41.584930419921875,
+            28.926422119140625
+          ],
+          "quantization_step": [
+            0.30049019607843136,
+            0.26495098039215687
+          ],
+          "units": "m/s"
+        },
+        "t2m": {
+          "url": "t2m/063.png",
+          "encoding": "grayscale8",
+          "min": 227.3915557861328,
+          "max": 318.6415557861328,
+          "quantization_step": 0.35784313725490197,
+          "units": "K"
+        },
+        "precip": {
+          "url": "precip/063.png",
+          "encoding": "grayscale8",
+          "min": 0.0,
+          "max": 0.492431640625,
+          "quantization_step": 0.0019311044730392158,
+          "units": "m"
+        },
+        "gust": {
+          "url": "gust/063.png",
+          "encoding": "grayscale8",
+          "min": 0.18886584043502808,
+          "max": 63.62636584043503,
+          "quantization_step": 0.24877450980392157,
+          "period_hours": 1,
+          "units": "m/s"
+        },
+        "msl": {
+          "url": "msl/063.png",
+          "encoding": "grayscale8",
+          "min": 93583.5,
+          "max": 104363.5,
+          "quantization_step": 42.27450980392157,
+          "units": "Pa"
+        },
+        "tcc": {
+          "url": "tcc/063.png",
+          "encoding": "grayscale8",
+          "min": 0.0,
+          "max": 1.0,
+          "quantization_step": 0.00392156862745098,
+          "units": "0-1"
+        },
+        "rh2m": {
+          "url": "rh2m/063.png",
+          "encoding": "grayscale8",
+          "min": 7.210865662896245,
+          "max": 100.0,
+          "quantization_step": 0.36387895818472066,
+          "units": "%"
+        },
+        "cape": {
+          "url": "cape/063.png",
+          "encoding": "grayscale8",
+          "min": 0.0,
+          "max": 6720.0,
+          "quantization_step": 26.352941176470587,
+          "units": "J/kg"
+        },
+        "snow": {
+          "url": "snow/063.png",
+          "encoding": "grayscale8",
+          "min": 0.0,
+          "max": 0.12574005126953125,
+          "quantization_step": 0.0004930982402726715,
+          "units": "m"
+        },
+        "swh": {
+          "url": "swh/063.png",
+          "encoding": "rgba8",
+          "channels": {
+            "value": "R",
+            "mask": "A"
+          },
+          "min": 0.004408806562423706,
+          "max": 12.535658806562424,
+          "quantization_step": 0.0491421568627451,
+          "units": "m"
+        },
+        "precip_rate": {
+          "url": "precip_rate/063.png",
+          "encoding": "grayscale8",
+          "transform": "sqrt",
+          "min": 0.0,
+          "max": 6.259758007503166,
+          "quantization_step": 0.024548070617659474,
+          "interval_hours": 3,
+          "units": "mm/h"
+        }
+      }
+    },
+    {
+      "step": 66,
+      "valid_time": "2026-12-08T06:00:00Z",
+      "layers": {
+        "wind10m": {
+          "url": "wind10m/066.png",
+          "encoding": "rgba8",
+          "channels": {
+            "u": "R",
+            "v": "G",
+            "mask": "A"
+          },
+          "min": [
+            -38.63893127441406,
+            -34.96000671386719
+          ],
+          "max": [
+            29.423568725585938,
+            39.03999328613281
+          ],
+          "quantization_step": [
+            0.26691176470588235,
+            0.2901960784313726
+          ],
+          "units": "m/s"
+        },
+        "t2m": {
+          "url": "t2m/066.png",
+          "encoding": "grayscale8",
+          "min": 228.1824188232422,
+          "max": 320.1824188232422,
+          "quantization_step": 0.3607843137254902,
+          "units": "K"
+        },
+        "precip": {
+          "url": "precip/066.png",
+          "encoding": "grayscale8",
+          "min": 0.0,
+          "max": 0.4971923828125,
+          "quantization_step": 0.001949774050245098,
+          "units": "m"
+        },
+        "gust": {
+          "url": "gust/066.png",
+          "encoding": "grayscale8",
+          "min": 0.1881200075149536,
+          "max": 64.00062000751495,
+          "quantization_step": 0.2502450980392157,
+          "period_hours": 1,
+          "units": "m/s"
+        },
+        "msl": {
+          "url": "msl/066.png",
+          "encoding": "grayscale8",
+          "min": 93744.5625,
+          "max": 104256.5625,
+          "quantization_step": 41.22352941176471,
+          "units": "Pa"
+        },
+        "tcc": {
+          "url": "tcc/066.png",
+          "encoding": "grayscale8",
+          "min": 0.0,
+          "max": 1.0,
+          "quantization_step": 0.00392156862745098,
+          "units": "0-1"
+        },
+        "rh2m": {
+          "url": "rh2m/066.png",
+          "encoding": "grayscale8",
+          "min": 4.198815702790877,
+          "max": 100.0,
+          "quantization_step": 0.37569091881258476,
+          "units": "%"
+        },
+        "cape": {
+          "url": "cape/066.png",
+          "encoding": "grayscale8",
+          "min": 0.0,
+          "max": 6272.0,
+          "quantization_step": 24.59607843137255,
+          "units": "J/kg"
+        },
+        "snow": {
+          "url": "snow/066.png",
+          "encoding": "grayscale8",
+          "min": 0.0,
+          "max": 0.12824630737304688,
+          "quantization_step": 0.000502926695580576,
+          "units": "m"
+        },
+        "swh": {
+          "url": "swh/066.png",
+          "encoding": "rgba8",
+          "channels": {
+            "value": "R",
+            "mask": "A"
+          },
+          "min": 0.0044096410274505615,
+          "max": 12.47315964102745,
+          "quantization_step": 0.04889705882352941,
+          "units": "m"
+        },
+        "precip_rate": {
+          "url": "precip_rate/066.png",
+          "encoding": "grayscale8",
+          "transform": "sqrt",
+          "min": 0.0,
+          "max": 5.8914055075310054,
+          "quantization_step": 0.023103551009925512,
+          "interval_hours": 3,
+          "units": "mm/h"
+        }
+      }
+    },
+    {
+      "step": 69,
+      "valid_time": "2026-12-08T09:00:00Z",
+      "layers": {
+        "wind10m": {
+          "url": "wind10m/069.png",
+          "encoding": "rgba8",
+          "channels": {
+            "u": "R",
+            "v": "G",
+            "mask": "A"
+          },
+          "min": [
+            -31.34368896484375,
+            -32.50624084472656
+          ],
+          "max": [
+            39.65631103515625,
+            40.36875915527344
+          ],
+          "quantization_step": [
+            0.2784313725490196,
+            0.2857843137254902
+          ],
+          "units": "m/s"
+        },
+        "t2m": {
+          "url": "t2m/069.png",
+          "encoding": "grayscale8",
+          "min": 227.26502990722656,
+          "max": 318.76502990722656,
+          "quantization_step": 0.3588235294117647,
+          "units": "K"
+        },
+        "precip": {
+          "url": "precip/069.png",
+          "encoding": "grayscale8",
+          "min": 0.0,
+          "max": 0.499755859375,
+          "quantization_step": 0.001959826899509804,
+          "units": "m"
+        },
+        "gust": {
+          "url": "gust/069.png",
+          "encoding": "grayscale8",
+          "min": 0.20245206356048584,
+          "max": 64.70245206356049,
+          "quantization_step": 0.2529411764705882,
+          "period_hours": 1,
+          "units": "m/s"
+        },
+        "msl": {
+          "url": "msl/069.png",
+          "encoding": "grayscale8",
+          "min": 93947.0625,
+          "max": 104307.0625,
+          "quantization_step": 40.627450980392155,
+          "units": "Pa"
+        },
+        "tcc": {
+          "url": "tcc/069.png",
+          "encoding": "grayscale8",
+          "min": 0.0,
+          "max": 1.0,
+          "quantization_step": 0.00392156862745098,
+          "units": "0-1"
+        },
+        "rh2m": {
+          "url": "rh2m/069.png",
+          "encoding": "grayscale8",
+          "min": 3.7516490501319137,
+          "max": 100.0,
+          "quantization_step": 0.37744451352889447,
+          "units": "%"
+        },
+        "cape": {
+          "url": "cape/069.png",
+          "encoding": "grayscale8",
+          "min": 0.0,
+          "max": 7000.0,
+          "quantization_step": 27.45098039215686,
+          "units": "J/kg"
+        },
+        "snow": {
+          "url": "snow/069.png",
+          "encoding": "grayscale8",
+          "min": 0.0,
+          "max": 0.13272857666015625,
+          "quantization_step": 0.0005205042221966911,
+          "units": "m"
+        },
+        "swh": {
+          "url": "swh/069.png",
+          "encoding": "rgba8",
+          "channels": {
+            "value": "R",
+            "mask": "A"
+          },
+          "min": 0.004410244524478912,
+          "max": 12.363785244524479,
+          "quantization_step": 0.04846813725490196,
+          "units": "m"
+        },
+        "precip_rate": {
+          "url": "precip_rate/069.png",
+          "encoding": "grayscale8",
+          "transform": "sqrt",
+          "min": 0.0,
+          "max": 6.148260467061666,
+          "quantization_step": 0.024110825361026142,
+          "interval_hours": 3,
+          "units": "mm/h"
+        }
+      }
+    },
+    {
+      "step": 72,
+      "valid_time": "2026-12-08T12:00:00Z",
+      "layers": {
+        "wind10m": {
+          "url": "wind10m/072.png",
+          "encoding": "rgba8",
+          "channels": {
+            "u": "R",
+            "v": "G",
+            "mask": "A"
+          },
+          "min": [
+            -42.45854187011719,
+            -36.23442077636719
+          ],
+          "max": [
+            34.79145812988281,
+            37.39057922363281
+          ],
+          "quantization_step": [
+            0.3029411764705882,
+            0.2887254901960784
+          ],
+          "units": "m/s"
+        },
+        "t2m": {
+          "url": "t2m/072.png",
+          "encoding": "grayscale8",
+          "min": 226.8157958984375,
+          "max": 315.5657958984375,
+          "quantization_step": 0.3480392156862745,
+          "units": "K"
+        },
+        "precip": {
+          "url": "precip/072.png",
+          "encoding": "grayscale8",
+          "min": 0.0,
+          "max": 0.501708984375,
+          "quantization_step": 0.001967486213235294,
+          "units": "m"
+        },
+        "gust": {
+          "url": "gust/072.png",
+          "encoding": "grayscale8",
+          "min": 0.200117826461792,
+          "max": 67.07511782646179,
+          "quantization_step": 0.2622549019607843,
+          "period_hours": 1,
+          "units": "m/s"
+        },
+        "msl": {
+          "url": "msl/072.png",
+          "encoding": "grayscale8",
+          "min": 94078.0,
+          "max": 104474.0,
+          "quantization_step": 40.76862745098039,
+          "units": "Pa"
+        },
+        "tcc": {
+          "url": "tcc/072.png",
+          "encoding": "grayscale8",
+          "min": 0.0,
+          "max": 1.0,
+          "quantization_step": 0.00392156862745098,
+          "units": "0-1"
+        },
+        "rh2m": {
+          "url": "rh2m/072.png",
+          "encoding": "grayscale8",
+          "min": 5.204768105099363,
+          "max": 100.0,
+          "quantization_step": 0.3717460074309829,
+          "units": "%"
+        },
+        "cape": {
+          "url": "cape/072.png",
+          "encoding": "grayscale8",
+          "min": 0.0,
+          "max": 6552.0,
+          "quantization_step": 25.694117647058825,
+          "units": "J/kg"
+        },
+        "snow": {
+          "url": "snow/072.png",
+          "encoding": "grayscale8",
+          "min": 0.0,
+          "max": 0.14325714111328125,
+          "quantization_step": 0.0005617927102481618,
+          "units": "m"
+        },
+        "swh": {
+          "url": "swh/072.png",
+          "encoding": "rgba8",
+          "channels": {
+            "value": "R",
+            "mask": "A"
+          },
+          "min": 0.004411365836858749,
+          "max": 12.379411365836859,
+          "quantization_step": 0.04852941176470588,
+          "units": "m"
+        },
+        "precip_rate": {
+          "url": "precip_rate/072.png",
+          "encoding": "grayscale8",
+          "transform": "sqrt",
+          "min": 0.0,
+          "max": 6.470712262765205,
+          "quantization_step": 0.025375342206922374,
+          "interval_hours": 3,
+          "units": "mm/h"
+        }
+      }
+    }
+  ],
+  "license": "CC-BY-4.0",
+  "attribution": "ECMWF Open Data © European Centre for Medium-Range Weather Forecasts (ECMWF), licensed under CC BY 4.0",
+  "warnings": [],
+  "precip_eu": {
+    "model": "icon-eu",
+    "run": "2026120518",
+    "attribution": "Deutscher Wetterdienst (DWD), ICON-EU",
+    "license": "CC-BY-4.0",
+    "grid": {
+      "width": 1377,
+      "height": 657,
+      "lat0": 70.5,
+      "lon0": -23.5,
+      "dlat": 0.0625,
+      "dlon": 0.0625,
+      "scanning_mode": 0
+    },
+    "encoding": "grayscale8",
+    "transform": "sqrt",
+    "units": "mm/h",
+    "interval_hours": 1,
+    "steps": [
+      {
+        "valid_time": "2026-12-05T19:00:00Z",
+        "url": "precip_eu/001.png",
+        "min": 0.0,
+        "max": 2.437600158198633,
+        "quantization_step": 0.009559216306661306
+      },
+      {
+        "valid_time": "2026-12-05T20:00:00Z",
+        "url": "precip_eu/002.png",
+        "min": 0.0,
+        "max": 2.2637384386783737,
+        "quantization_step": 0.008877405641875976
+      },
+      {
+        "valid_time": "2026-12-05T21:00:00Z",
+        "url": "precip_eu/003.png",
+        "min": 0.0,
+        "max": 2.3664525467986888,
+        "quantization_step": 0.00928020606587721
+      },
+      {
+        "valid_time": "2026-12-05T22:00:00Z",
+        "url": "precip_eu/004.png",
+        "min": 0.0,
+        "max": 2.467711411282729,
+        "quantization_step": 0.009677299652089135
+      },
+      {
+        "valid_time": "2026-12-05T23:00:00Z",
+        "url": "precip_eu/005.png",
+        "min": 0.0,
+        "max": 2.7581555204520285,
+        "quantization_step": 0.010816296158635406
+      },
+      {
+        "valid_time": "2026-12-06T00:00:00Z",
+        "url": "precip_eu/006.png",
+        "min": 0.0,
+        "max": 3.142917384771671,
+        "quantization_step": 0.012325166214790868
+      },
+      {
+        "valid_time": "2026-12-06T01:00:00Z",
+        "url": "precip_eu/007.png",
+        "min": 0.0,
+        "max": 3.266783586342995,
+        "quantization_step": 0.01281091602487449
+      },
+      {
+        "valid_time": "2026-12-06T02:00:00Z",
+        "url": "precip_eu/008.png",
+        "min": 0.0,
+        "max": 3.1778346106271798,
+        "quantization_step": 0.01246209651226345
+      },
+      {
+        "valid_time": "2026-12-06T03:00:00Z",
+        "url": "precip_eu/009.png",
+        "min": 0.0,
+        "max": 3.4942754524364563,
+        "quantization_step": 0.013703040989946888
+      },
+      {
+        "valid_time": "2026-12-06T04:00:00Z",
+        "url": "precip_eu/010.png",
+        "min": 0.0,
+        "max": 3.376735664810025,
+        "quantization_step": 0.013242100646313823
+      },
+      {
+        "valid_time": "2026-12-06T05:00:00Z",
+        "url": "precip_eu/011.png",
+        "min": 0.0,
+        "max": 3.6999260972349166,
+        "quantization_step": 0.014509514106803595
+      },
+      {
+        "valid_time": "2026-12-06T06:00:00Z",
+        "url": "precip_eu/012.png",
+        "min": 0.0,
+        "max": 3.8850675669800134,
+        "quantization_step": 0.015235559086196131
+      },
+      {
+        "valid_time": "2026-12-06T07:00:00Z",
+        "url": "precip_eu/013.png",
+        "min": 0.0,
+        "max": 4.194490433890629,
+        "quantization_step": 0.01644898209368874
+      },
+      {
+        "valid_time": "2026-12-06T08:00:00Z",
+        "url": "precip_eu/014.png",
+        "min": 0.0,
+        "max": 3.956921349041449,
+        "quantization_step": 0.015517338623691956
+      },
+      {
+        "valid_time": "2026-12-06T09:00:00Z",
+        "url": "precip_eu/015.png",
+        "min": 0.0,
+        "max": 3.853772502366999,
+        "quantization_step": 0.015112833342615681
+      },
+      {
+        "valid_time": "2026-12-06T10:00:00Z",
+        "url": "precip_eu/016.png",
+        "min": 0.0,
+        "max": 3.921843874378479,
+        "quantization_step": 0.015379779899523447
+      },
+      {
+        "valid_time": "2026-12-06T11:00:00Z",
+        "url": "precip_eu/017.png",
+        "min": 0.0,
+        "max": 3.662521330995903,
+        "quantization_step": 0.01436282874900354
+      },
+      {
+        "valid_time": "2026-12-06T12:00:00Z",
+        "url": "precip_eu/018.png",
+        "min": 0.0,
+        "max": 3.1328027587130345,
+        "quantization_step": 0.01228550101456092
+      },
+      {
+        "valid_time": "2026-12-06T13:00:00Z",
+        "url": "precip_eu/019.png",
+        "min": 0.0,
+        "max": 2.618667958142078,
+        "quantization_step": 0.01026928611036109
+      },
+      {
+        "valid_time": "2026-12-06T14:00:00Z",
+        "url": "precip_eu/020.png",
+        "min": 0.0,
+        "max": 2.5602123935330052,
+        "quantization_step": 0.010040048602090217
+      },
+      {
+        "valid_time": "2026-12-06T15:00:00Z",
+        "url": "precip_eu/021.png",
+        "min": 0.0,
+        "max": 2.8905827699617945,
+        "quantization_step": 0.011335618705732528
+      },
+      {
+        "valid_time": "2026-12-06T16:00:00Z",
+        "url": "precip_eu/022.png",
+        "min": 0.0,
+        "max": 2.6316879089284124,
+        "quantization_step": 0.010320344740895736
+      },
+      {
+        "valid_time": "2026-12-06T17:00:00Z",
+        "url": "precip_eu/023.png",
+        "min": 0.0,
+        "max": 2.6383588649006793,
+        "quantization_step": 0.010346505352551683
+      },
+      {
+        "valid_time": "2026-12-06T18:00:00Z",
+        "url": "precip_eu/024.png",
+        "min": 0.0,
+        "max": 2.657168958685164,
+        "quantization_step": 0.01042027042621633
+      },
+      {
+        "valid_time": "2026-12-06T19:00:00Z",
+        "url": "precip_eu/025.png",
+        "min": 0.0,
+        "max": 2.734687482144898,
+        "quantization_step": 0.010724264635862344
+      },
+      {
+        "valid_time": "2026-12-06T20:00:00Z",
+        "url": "precip_eu/026.png",
+        "min": 0.0,
+        "max": 2.7407514936600874,
+        "quantization_step": 0.010748045073176813
+      },
+      {
+        "valid_time": "2026-12-06T21:00:00Z",
+        "url": "precip_eu/027.png",
+        "min": 0.0,
+        "max": 2.8777161083053344,
+        "quantization_step": 0.011285161209040526
+      },
+      {
+        "valid_time": "2026-12-06T22:00:00Z",
+        "url": "precip_eu/028.png",
+        "min": 0.0,
+        "max": 2.7084935850025564,
+        "quantization_step": 0.01062154347059826
+      },
+      {
+        "valid_time": "2026-12-06T23:00:00Z",
+        "url": "precip_eu/029.png",
+        "min": 0.0,
+        "max": 2.7708724934576114,
+        "quantization_step": 0.010866166641010241
+      },
+      {
+        "valid_time": "2026-12-07T00:00:00Z",
+        "url": "precip_eu/030.png",
+        "min": 0.0,
+        "max": 2.7894892005526746,
+        "quantization_step": 0.010939173335500684
+      },
+      {
+        "valid_time": "2026-12-07T01:00:00Z",
+        "url": "precip_eu/031.png",
+        "min": 0.0,
+        "max": 2.955728019456459,
+        "quantization_step": 0.01159109027237827
+      },
+      {
+        "valid_time": "2026-12-07T02:00:00Z",
+        "url": "precip_eu/032.png",
+        "min": 0.0,
+        "max": 2.723236241129293,
+        "quantization_step": 0.010679357808350168
+      },
+      {
+        "valid_time": "2026-12-07T03:00:00Z",
+        "url": "precip_eu/033.png",
+        "min": 0.0,
+        "max": 3.135606998652733,
+        "quantization_step": 0.012296498033932287
+      },
+      {
+        "valid_time": "2026-12-07T04:00:00Z",
+        "url": "precip_eu/034.png",
+        "min": 0.0,
+        "max": 3.1371638266115465,
+        "quantization_step": 0.012302603241613908
+      },
+      {
+        "valid_time": "2026-12-07T05:00:00Z",
+        "url": "precip_eu/035.png",
+        "min": 0.0,
+        "max": 2.8980057798424075,
+        "quantization_step": 0.011364728548401598
+      },
+      {
+        "valid_time": "2026-12-07T06:00:00Z",
+        "url": "precip_eu/036.png",
+        "min": 0.0,
+        "max": 2.902046691560975,
+        "quantization_step": 0.011380575261023432
+      },
+      {
+        "valid_time": "2026-12-07T07:00:00Z",
+        "url": "precip_eu/037.png",
+        "min": 0.0,
+        "max": 2.8726212985703494,
+        "quantization_step": 0.011265181563020978
+      },
+      {
+        "valid_time": "2026-12-07T08:00:00Z",
+        "url": "precip_eu/038.png",
+        "min": 0.0,
+        "max": 2.722160217547821,
+        "quantization_step": 0.01067513810803067
+      },
+      {
+        "valid_time": "2026-12-07T09:00:00Z",
+        "url": "precip_eu/039.png",
+        "min": 0.0,
+        "max": 2.6287176056016364,
+        "quantization_step": 0.010308696492555437
+      },
+      {
+        "valid_time": "2026-12-07T10:00:00Z",
+        "url": "precip_eu/040.png",
+        "min": 0.0,
+        "max": 2.542989751257366,
+        "quantization_step": 0.009972508828460258
+      },
+      {
+        "valid_time": "2026-12-07T11:00:00Z",
+        "url": "precip_eu/041.png",
+        "min": 0.0,
+        "max": 2.5525722320827673,
+        "quantization_step": 0.010010087184638304
+      },
+      {
+        "valid_time": "2026-12-07T12:00:00Z",
+        "url": "precip_eu/042.png",
+        "min": 0.0,
+        "max": 2.6453821793835384,
+        "quantization_step": 0.010374047762288386
+      },
+      {
+        "valid_time": "2026-12-07T13:00:00Z",
+        "url": "precip_eu/043.png",
+        "min": 0.0,
+        "max": 2.725028669573955,
+        "quantization_step": 0.010686386939505705
+      },
+      {
+        "valid_time": "2026-12-07T14:00:00Z",
+        "url": "precip_eu/044.png",
+        "min": 0.0,
+        "max": 2.7063293868263707,
+        "quantization_step": 0.010613056418926944
+      },
+      {
+        "valid_time": "2026-12-07T15:00:00Z",
+        "url": "precip_eu/045.png",
+        "min": 0.0,
+        "max": 2.715695122800054,
+        "quantization_step": 0.01064978479529433
+      },
+      {
+        "valid_time": "2026-12-07T16:00:00Z",
+        "url": "precip_eu/046.png",
+        "min": 0.0,
+        "max": 2.7789667594269636,
+        "quantization_step": 0.010897908860497896
+      },
+      {
+        "valid_time": "2026-12-07T17:00:00Z",
+        "url": "precip_eu/047.png",
+        "min": 0.0,
+        "max": 2.8249723449973807,
+        "quantization_step": 0.011078322921558355
+      },
+      {
+        "valid_time": "2026-12-07T18:00:00Z",
+        "url": "precip_eu/048.png",
+        "min": 0.0,
+        "max": 2.7128168017763383,
+        "quantization_step": 0.010638497261867993
+      },
+      {
+        "valid_time": "2026-12-07T19:00:00Z",
+        "url": "precip_eu/049.png",
+        "min": 0.0,
+        "max": 2.6063324327491304,
+        "quantization_step": 0.010220911500976981
+      },
+      {
+        "valid_time": "2026-12-07T20:00:00Z",
+        "url": "precip_eu/050.png",
+        "min": 0.0,
+        "max": 2.6138154582908104,
+        "quantization_step": 0.01025025669917965
+      },
+      {
+        "valid_time": "2026-12-07T21:00:00Z",
+        "url": "precip_eu/051.png",
+        "min": 0.0,
+        "max": 2.6368778887161235,
+        "quantization_step": 0.010340697602808327
+      },
+      {
+        "valid_time": "2026-12-07T22:00:00Z",
+        "url": "precip_eu/052.png",
+        "min": 0.0,
+        "max": 2.9394940040762116,
+        "quantization_step": 0.011527427466965535
+      },
+      {
+        "valid_time": "2026-12-07T23:00:00Z",
+        "url": "precip_eu/053.png",
+        "min": 0.0,
+        "max": 2.952752952754429,
+        "quantization_step": 0.011579423344135016
+      },
+      {
+        "valid_time": "2026-12-08T00:00:00Z",
+        "url": "precip_eu/054.png",
+        "min": 0.0,
+        "max": 3.21556274235164,
+        "quantization_step": 0.012610049970006431
+      },
+      {
+        "valid_time": "2026-12-08T01:00:00Z",
+        "url": "precip_eu/055.png",
+        "min": 0.0,
+        "max": 2.730756534369185,
+        "quantization_step": 0.01070884915438896
+      },
+      {
+        "valid_time": "2026-12-08T02:00:00Z",
+        "url": "precip_eu/056.png",
+        "min": 0.0,
+        "max": 2.6160561920570435,
+        "quantization_step": 0.010259043890419779
+      },
+      {
+        "valid_time": "2026-12-08T03:00:00Z",
+        "url": "precip_eu/057.png",
+        "min": 0.0,
+        "max": 2.537222891273055,
+        "quantization_step": 0.009949893691266882
+      },
+      {
+        "valid_time": "2026-12-08T04:00:00Z",
+        "url": "precip_eu/058.png",
+        "min": 0.0,
+        "max": 2.520230644206994,
+        "quantization_step": 0.009883257428262722
+      },
+      {
+        "valid_time": "2026-12-08T05:00:00Z",
+        "url": "precip_eu/059.png",
+        "min": 0.0,
+        "max": 2.406858689246213,
+        "quantization_step": 0.009438661526455738
+      },
+      {
+        "valid_time": "2026-12-08T06:00:00Z",
+        "url": "precip_eu/060.png",
+        "min": 0.0,
+        "max": 2.838078134935682,
+        "quantization_step": 0.011129718176218361
+      },
+      {
+        "valid_time": "2026-12-08T07:00:00Z",
+        "url": "precip_eu/061.png",
+        "min": 0.0,
+        "max": 2.524102563288584,
+        "quantization_step": 0.009898441424661113
+      },
+      {
+        "valid_time": "2026-12-08T08:00:00Z",
+        "url": "precip_eu/062.png",
+        "min": 0.0,
+        "max": 2.443102535711508,
+        "quantization_step": 0.009580794257692189
+      },
+      {
+        "valid_time": "2026-12-08T09:00:00Z",
+        "url": "precip_eu/063.png",
+        "min": 0.0,
+        "max": 2.42706097986845,
+        "quantization_step": 0.009517886195562549
+      },
+      {
+        "valid_time": "2026-12-08T10:00:00Z",
+        "url": "precip_eu/064.png",
+        "min": 0.0,
+        "max": 2.165965431395432,
+        "quantization_step": 0.008493982083903655
+      },
+      {
+        "valid_time": "2026-12-08T11:00:00Z",
+        "url": "precip_eu/065.png",
+        "min": 0.0,
+        "max": 2.24565552790271,
+        "quantization_step": 0.008806492266285137
+      },
+      {
+        "valid_time": "2026-12-08T12:00:00Z",
+        "url": "precip_eu/066.png",
+        "min": 0.0,
+        "max": 2.2517354418314777,
+        "quantization_step": 0.008830335066005795
+      },
+      {
+        "valid_time": "2026-12-08T13:00:00Z",
+        "url": "precip_eu/067.png",
+        "min": 0.0,
+        "max": 2.868879354382125,
+        "quantization_step": 0.011250507272086766
+      },
+      {
+        "valid_time": "2026-12-08T14:00:00Z",
+        "url": "precip_eu/068.png",
+        "min": 0.0,
+        "max": 2.9288436284649952,
+        "quantization_step": 0.01148566128809802
+      },
+      {
+        "valid_time": "2026-12-08T15:00:00Z",
+        "url": "precip_eu/069.png",
+        "min": 0.0,
+        "max": 2.414150989478496,
+        "quantization_step": 0.00946725878226861
+      },
+      {
+        "valid_time": "2026-12-08T16:00:00Z",
+        "url": "precip_eu/070.png",
+        "min": 0.0,
+        "max": 2.8743205718917295,
+        "quantization_step": 0.011271845379967567
+      },
+      {
+        "valid_time": "2026-12-08T17:00:00Z",
+        "url": "precip_eu/071.png",
+        "min": 0.0,
+        "max": 3.0477963350591524,
+        "quantization_step": 0.011952142490428048
+      },
+      {
+        "valid_time": "2026-12-08T18:00:00Z",
+        "url": "precip_eu/072.png",
+        "min": 0.0,
+        "max": 2.643535747819575,
+        "quantization_step": 0.010366806854194412
+      }
+    ]
+  },
+  "temporali_eu": {
+    "model": "icon-eu",
+    "run": "2026120518",
+    "generated_at": "2026-12-05T22:56:18Z",
+    "attribution": "Deutscher Wetterdienst (DWD), ICON-EU, CC BY 4.0",
+    "license": "CC-BY-4.0",
+    "url": "temporali_eu/2026120518.png",
+    "bbox": {
+      "west": -6.0,
+      "south": 35.0,
+      "east": 21.0,
+      "north": 52.0
+    },
+    "grid": {
+      "width": 433,
+      "height": 273,
+      "lat0": 52.0,
+      "lon0": -6.0,
+      "dlat": 0.0625,
+      "dlon": 0.0625,
+      "scanning_mode": 0
+    },
+    "encoding": "grayscale8",
+    "tile_columns": 6,
+    "interval_hours": 1,
+    "nodata": 255,
+    "steps": [
+      {
+        "step": 1,
+        "valid_time": "2026-12-05T19:00:00Z"
+      },
+      {
+        "step": 2,
+        "valid_time": "2026-12-05T20:00:00Z"
+      },
+      {
+        "step": 3,
+        "valid_time": "2026-12-05T21:00:00Z"
+      },
+      {
+        "step": 4,
+        "valid_time": "2026-12-05T22:00:00Z"
+      },
+      {
+        "step": 5,
+        "valid_time": "2026-12-05T23:00:00Z"
+      },
+      {
+        "step": 6,
+        "valid_time": "2026-12-06T00:00:00Z"
+      },
+      {
+        "step": 7,
+        "valid_time": "2026-12-06T01:00:00Z"
+      },
+      {
+        "step": 8,
+        "valid_time": "2026-12-06T02:00:00Z"
+      },
+      {
+        "step": 9,
+        "valid_time": "2026-12-06T03:00:00Z"
+      },
+      {
+        "step": 10,
+        "valid_time": "2026-12-06T04:00:00Z"
+      },
+      {
+        "step": 11,
+        "valid_time": "2026-12-06T05:00:00Z"
+      },
+      {
+        "step": 12,
+        "valid_time": "2026-12-06T06:00:00Z"
+      },
+      {
+        "step": 13,
+        "valid_time": "2026-12-06T07:00:00Z"
+      },
+      {
+        "step": 14,
+        "valid_time": "2026-12-06T08:00:00Z"
+      },
+      {
+        "step": 15,
+        "valid_time": "2026-12-06T09:00:00Z"
+      },
+      {
+        "step": 16,
+        "valid_time": "2026-12-06T10:00:00Z"
+      },
+      {
+        "step": 17,
+        "valid_time": "2026-12-06T11:00:00Z"
+      },
+      {
+        "step": 18,
+        "valid_time": "2026-12-06T12:00:00Z"
+      },
+      {
+        "step": 19,
+        "valid_time": "2026-12-06T13:00:00Z"
+      },
+      {
+        "step": 20,
+        "valid_time": "2026-12-06T14:00:00Z"
+      },
+      {
+        "step": 21,
+        "valid_time": "2026-12-06T15:00:00Z"
+      },
+      {
+        "step": 22,
+        "valid_time": "2026-12-06T16:00:00Z"
+      },
+      {
+        "step": 23,
+        "valid_time": "2026-12-06T17:00:00Z"
+      },
+      {
+        "step": 24,
+        "valid_time": "2026-12-06T18:00:00Z"
+      },
+      {
+        "step": 25,
+        "valid_time": "2026-12-06T19:00:00Z"
+      },
+      {
+        "step": 26,
+        "valid_time": "2026-12-06T20:00:00Z"
+      },
+      {
+        "step": 27,
+        "valid_time": "2026-12-06T21:00:00Z"
+      },
+      {
+        "step": 28,
+        "valid_time": "2026-12-06T22:00:00Z"
+      },
+      {
+        "step": 29,
+        "valid_time": "2026-12-06T23:00:00Z"
+      },
+      {
+        "step": 30,
+        "valid_time": "2026-12-07T00:00:00Z"
+      },
+      {
+        "step": 31,
+        "valid_time": "2026-12-07T01:00:00Z"
+      },
+      {
+        "step": 32,
+        "valid_time": "2026-12-07T02:00:00Z"
+      },
+      {
+        "step": 33,
+        "valid_time": "2026-12-07T03:00:00Z"
+      },
+      {
+        "step": 34,
+        "valid_time": "2026-12-07T04:00:00Z"
+      },
+      {
+        "step": 35,
+        "valid_time": "2026-12-07T05:00:00Z"
+      },
+      {
+        "step": 36,
+        "valid_time": "2026-12-07T06:00:00Z"
+      },
+      {
+        "step": 37,
+        "valid_time": "2026-12-07T07:00:00Z"
+      },
+      {
+        "step": 38,
+        "valid_time": "2026-12-07T08:00:00Z"
+      },
+      {
+        "step": 39,
+        "valid_time": "2026-12-07T09:00:00Z"
+      },
+      {
+        "step": 40,
+        "valid_time": "2026-12-07T10:00:00Z"
+      },
+      {
+        "step": 41,
+        "valid_time": "2026-12-07T11:00:00Z"
+      },
+      {
+        "step": 42,
+        "valid_time": "2026-12-07T12:00:00Z"
+      },
+      {
+        "step": 43,
+        "valid_time": "2026-12-07T13:00:00Z"
+      },
+      {
+        "step": 44,
+        "valid_time": "2026-12-07T14:00:00Z"
+      },
+      {
+        "step": 45,
+        "valid_time": "2026-12-07T15:00:00Z"
+      },
+      {
+        "step": 46,
+        "valid_time": "2026-12-07T16:00:00Z"
+      },
+      {
+        "step": 47,
+        "valid_time": "2026-12-07T17:00:00Z"
+      },
+      {
+        "step": 48,
+        "valid_time": "2026-12-07T18:00:00Z"
+      }
+    ],
+    "class_counts": {
+      "0": 5671337,
+      "1": 2695,
+      "2": 0,
+      "255": 0
+    },
+    "unknown_ww_counts": {},
+    "class_labels": {
+      "0": "nessun temporale",
+      "1": "temporale",
+      "2": "temporale forte"
+    },
+    "classification": "WMO-4677",
+    "hail_diagnostic": false,
+    "stale": false
+  },
+  "vigilanza": {
+    "url": "vigilanza.json",
+    "file": "vigilanza.json",
+    "data": "2026-12-05",
+    "stato": "aggiornato"
+  },
+  "allerte": {
+    "url": "allerte.json",
+    "zone_url": "zone-allerta.json",
+    "file": "allerte.json",
+    "zone": "zone-allerta.json",
+    "bollettino": "20261205_1404",
+    "emesso": "2026-12-05T14:04:00+01:00",
+    "impronta_zone": "b61e06ea17aa52de5c55cce24d2e1dea0f72b6b5cec03fdc8a3b31d7201bdec9",
+    "stato": "aggiornato"
+  }
+}
