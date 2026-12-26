@@ -18,6 +18,9 @@ BASE_URL = "https://ecmwf-forecasts.s3.eu-central-1.amazonaws.com"
 MIRROR_URLS = (
     BASE_URL,
     "https://data.ecmwf.int/forecasts",
+    # Copia ufficiale su Google Cloud: il 26/12/2026 S3 dava 503 a 11 richieste su 12 e un inciampo
+    # del secondo host bastava a perdere il giro (6 giri falliti in 6 giorni).
+    "https://storage.googleapis.com/ecmwf-open-data",
 )
 # Stati HTTP che vale la pena ritentare: throttling e guasti momentanei. Un 403 o un 400
 # non cambia riprovando, e sei attese sarebbero solo tempo perso.

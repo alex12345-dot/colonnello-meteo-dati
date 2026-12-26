@@ -4,6 +4,7 @@ from urllib.error import HTTPError, URLError
 
 import pytest
 
+from pipeline import source_ecmwf
 from pipeline.source_ecmwf import (
     MAX_BACKOFF_SECONDS,
     ECMWFSource,
@@ -21,6 +22,47 @@ MIRROR_URLS = (
     "https://ecmwf-forecasts.s3.eu-central-1.amazonaws.com",
     "https://data.ecmwf.int/forecasts",
 )
+TERZA = "https://storage.googleapis.com/ecmwf-open-data"
+MIRROR_VERI = source_ecmwf.MIRROR_URLS
+
+
+@pytest.fixture(autouse=True)
+def due_mirror(monkeypatch):
+    """Rotazione, esclusioni e conteggi qui sotto sono descritti su due host."""
+    monkeypatch.setattr(source_ecmwf, "MIRROR_URLS", MIRROR_URLS)
+
+
+def test_terza_copia_salva_la_richiesta_se_cadono_le_prime_due(monkeypatch):
+    monkeypatch.setattr(source_ecmwf, "MIRROR_URLS", MIRROR_VERI)
+    assert MIRROR_VERI == (*MIRROR_URLS, TERZA)
+    chiamate = []
+
+    def opener(request, timeout):
+        chiamate.append(request.full_url)
+        if request.full_url.startswith(MIRROR_URLS[0]):
+            raise HTTPError(request.full_url, 503, "Slow Down", {}, None)
+        if request.full_url.startswith(MIRROR_URLS[1]):
+            raise ConnectionResetError("caduta")
+        return _index_ok()
+
+    source = ECMWFSource(opener=opener, sleeper=lambda _: None)
+    for passo in (0, 3, 6, 9):
+        assert source.get_index("ifs", "2026091300", passo)
+    assert chiamate[-1].startswith(TERZA)
+    assert len(chiamate) <= 12
+
+
+def test_corsa_assente_solo_se_lo_dicono_tutte_e_tre(monkeypatch):
+    monkeypatch.setattr(source_ecmwf, "MIRROR_URLS", MIRROR_VERI)
+    chiamate = []
+
+    def opener(request, timeout):
+        chiamate.append(request.full_url)
+        raise HTTPError(request.full_url, 404, "Not Found", {}, None)
+
+    with pytest.raises(RunNotAvailable):
+        ECMWFSource(opener=opener, sleeper=lambda _: None).get_index("ifs", "2026091300", 12)
+    assert len(chiamate) == 3
 
 
 def test_index_parsing_and_range_headers():
