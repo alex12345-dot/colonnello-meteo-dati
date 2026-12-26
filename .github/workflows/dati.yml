@@ -121,6 +121,12 @@ jobs:
                   env.write("SALTA=1\n")
           PY
 
+      # Previsione di un punto: blocchi per zona al posto di ~120 immagini globali (39 MB a tocco).
+      # Se fallisce si pubblica lo stesso: senza "punti" nel manifest l'app legge le immagini.
+      - name: Blocchi per la previsione di un punto
+        if: env.SALTA != '1'
+        run: python pipeline/punti.py out/ || { echo "::warning::blocchi dei punti non prodotti"; rm -rf out/punti; }
+
       # Un solo commit sempre riscritto: i dati vecchi non servono e il repository resta piccolo.
       - name: Pubblica su Pages
         if: env.SALTA != '1'
