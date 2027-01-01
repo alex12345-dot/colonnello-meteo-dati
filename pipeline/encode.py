@@ -1,16 +1,11 @@
-"""Quantizzazione dei campi e scrittura PNG senza dipendenze grafiche."""
+"""Quantizzazione dei campi e scrittura PNG."""
 
 from __future__ import annotations
 
-import binascii
 from pathlib import Path
-import struct
-import zlib
 
+import imagecodecs
 import numpy as np
-
-
-PNG_SIGNATURE = b"\x89PNG\r\n\x1a\n"
 
 
 def quantize(field: np.ndarray) -> tuple[np.ndarray, dict[str, float]]:
@@ -39,63 +34,19 @@ def dequantize(encoded: np.ndarray, minimum: float, maximum: float) -> np.ndarra
     return minimum + np.asarray(encoded, dtype=np.float64) * step
 
 
-def _chunk(kind: bytes, data: bytes) -> bytes:
-    payload = kind + data
-    return struct.pack(">I", len(data)) + payload + struct.pack(">I", binascii.crc32(payload) & 0xFFFFFFFF)
-
-
 def write_png(path: str | Path, pixels: np.ndarray) -> None:
     array = np.ascontiguousarray(pixels, dtype=np.uint8)
-    if array.ndim == 2:
-        height, width = array.shape
-        color_type = 0
-    elif array.ndim == 3 and array.shape[2] == 4:
-        height, width, _ = array.shape
-        color_type = 6
-    else:
+    if not (array.ndim == 2 or (array.ndim == 3 and array.shape[2] == 4)):
         raise ValueError("il PNG deve essere grayscale (H,W) o RGBA (H,W,4)")
-    scanlines = b"".join(b"\x00" + row.tobytes() for row in array)
-    header = struct.pack(">IIBBBBB", width, height, 8, color_type, 0, 0, 0)
-    png = PNG_SIGNATURE + _chunk(b"IHDR", header) + _chunk(b"IDAT", zlib.compress(scanlines, 9)) + _chunk(b"IEND", b"")
     destination = Path(path)
     destination.parent.mkdir(parents=True, exist_ok=True)
-    destination.write_bytes(png)
+    # I filtri di riga tolgono circa il 40% al vento: e' il file piu' pesante all'avvio dell'app.
+    destination.write_bytes(imagecodecs.png_encode(array, level=9))
 
 
 def read_png(path: str | Path) -> np.ndarray:
     """Legge i PNG prodotti da :func:`write_png` (utile per verifica)."""
-    data = Path(path).read_bytes()
-    if not data.startswith(PNG_SIGNATURE):
-        raise ValueError("firma PNG non valida")
-    offset = len(PNG_SIGNATURE)
-    compressed = bytearray()
-    width = height = color_type = None
-    while offset < len(data):
-        length = struct.unpack_from(">I", data, offset)[0]
-        kind = data[offset + 4 : offset + 8]
-        payload = data[offset + 8 : offset + 8 + length]
-        offset += 12 + length
-        if kind == b"IHDR":
-            width, height, depth, color_type, compression, filtering, interlace = struct.unpack(">IIBBBBB", payload)
-            if (depth, compression, filtering, interlace) != (8, 0, 0, 0):
-                raise ValueError("formato PNG non supportato")
-        elif kind == b"IDAT":
-            compressed.extend(payload)
-        elif kind == b"IEND":
-            break
-    channels = 1 if color_type == 0 else 4 if color_type == 6 else 0
-    if not channels or width is None or height is None:
-        raise ValueError("PNG incompleto o tipo colore non supportato")
-    raw = zlib.decompress(compressed)
-    stride = width * channels
-    rows = []
-    for row in range(height):
-        start = row * (stride + 1)
-        if raw[start] != 0:
-            raise ValueError("filtro PNG non supportato")
-        rows.append(np.frombuffer(raw[start + 1 : start + 1 + stride], dtype=np.uint8))
-    result = np.stack(rows)
-    return result.reshape(height, width) if channels == 1 else result.reshape(height, width, channels)
+    return imagecodecs.png_decode(Path(path).read_bytes())
 
 
 def encode_scalar(field: np.ndarray, path: str | Path) -> dict:
